@@ -463,7 +463,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Reviews Grid Toggle (3 Mobile / 4 Desktop)
+     6. Reviews Notes Wall Toggle (3 Mobile / 4 Tablet / 6 Desktop)
      ------------------------------------------------------------------------ */
   function initReviewExpansion() {
     var grid = document.querySelector('[data-reviews-grid]');
@@ -473,11 +473,12 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.review-card'));
     if (!cards.length) return;
 
-    var desktopMQ = window.matchMedia('(min-width: 760px)');
+    var tabletMQ = window.matchMedia('(min-width: 760px)');
+    var desktopMQ = window.matchMedia('(min-width: 960px)');
     var expanded = false;
 
     function sync() {
-      var initialCount = desktopMQ.matches ? 4 : 3;
+      var initialCount = desktopMQ.matches ? 6 : (tabletMQ.matches ? 4 : 3);
       var hiddenCount = Math.max(0, cards.length - initialCount);
 
       for (var i = 0; i < cards.length; i += 1) {
@@ -492,6 +493,9 @@
     }
 
     sync();
+    if (typeof tabletMQ.addEventListener === 'function') {
+      tabletMQ.addEventListener('change', sync);
+    }
     if (typeof desktopMQ.addEventListener === 'function') {
       desktopMQ.addEventListener('change', sync);
     }

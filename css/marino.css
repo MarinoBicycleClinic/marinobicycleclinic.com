@@ -2150,8 +2150,26 @@ html:not(.js) .wizard-stage {
 }
 
 /* --------------------------------------------------------------------------
-   5. Reviews Grid & Quiet Inline Summary (Deep Warm Band)
+   5. Reviews — Pull Quote + Pinned Notes Wall (Deep Warm Band)
    -------------------------------------------------------------------------- */
+.reviews-masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 24px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+  border-bottom: 1px solid var(--border-on-deep-strong);
+}
+
+@media (min-width: 760px) {
+  .reviews-masthead {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px 40px;
+  }
+}
+
 .review-summary {
   display: flex;
   flex-wrap: wrap;
@@ -2190,6 +2208,7 @@ html:not(.js) .wizard-stage {
 }
 
 .badge-score {
+  font-family: var(--font-mono);
   color: var(--ink-on-deep);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -2200,29 +2219,115 @@ html:not(.js) .wizard-stage {
   line-height: 1;
 }
 
-.reviews-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+/* Featured MarySue Miles Pull Quote */
+.review-pullquote {
+  position: relative;
+  margin: 0 0 clamp(32px, 5vw, 48px);
+  padding: clamp(20px, 3vw, 28px) clamp(20px, 4vw, 36px);
+  border-left: 4px solid var(--accent);
+  background: rgba(255, 255, 255, 0.03);
 }
 
-@media (min-width: 760px) {
-  .reviews-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+.pullquote-mark {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 0.65;
+  color: var(--accent-on-deep);
+  margin-bottom: 8px;
+}
+
+.review-pullquote blockquote {
+  margin: 0 0 18px;
+  max-width: 28ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.005em;
+  color: var(--ink-on-deep);
+}
+
+.pullquote-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-on-deep-secondary);
+}
+
+.pullquote-author {
+  color: var(--ink-on-deep);
+  font-weight: 500;
+}
+
+/* Pinned Notes Masonry Wall */
+.reviews-grid.reviews-wall {
+  columns: 1;
+  column-gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .reviews-grid.reviews-wall {
+    columns: 2;
   }
 }
 
-.review-card {
+@media (min-width: 960px) {
+  .reviews-grid.reviews-wall {
+    columns: 3;
+  }
+}
+
+.review-card.review-note {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 16px;
-  padding: 24px;
-  border-radius: var(--radius-card);
+  gap: 14px;
+  padding: 26px 20px 18px;
+  margin: 0 0 20px;
+  break-inside: avoid;
+  border-radius: 2px;
   background: var(--deep-2);
-  border: 1px solid var(--border-on-deep);
+  border: 1px solid var(--border-on-deep-strong);
   color: var(--ink-on-deep);
+}
+
+.review-card.review-note::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-on-deep);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.review-card.review-note:nth-child(3n+2) {
+  background: #1A251F;
+  border-color: rgba(118, 199, 151, 0.24);
+}
+
+.review-card.review-note:nth-child(3n+2)::before {
+  background: var(--mat-green-on-deep);
+}
+
+.review-card.review-note:nth-child(3n) {
+  background: #26211A;
+  border-color: rgba(216, 190, 134, 0.24);
+}
+
+.review-card.review-note:nth-child(3n)::before {
+  background: var(--badge-brass);
 }
 
 .review-card[hidden] {
@@ -2239,9 +2344,16 @@ html:not(.js) .wizard-stage {
 
 .review-card blockquote {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.55;
+  font-size: 0.98rem;
+  line-height: 1.5;
   color: var(--ink-on-deep);
+}
+
+.review-note-lg blockquote {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+  line-height: 1.16;
 }
 
 .review-meta {
@@ -2249,9 +2361,10 @@ html:not(.js) .wizard-stage {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-on-deep);
-  font-size: 0.875rem;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-on-deep-strong);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-on-deep-muted);
 }
@@ -2269,7 +2382,7 @@ html:not(.js) .wizard-stage {
 }
 
 .reviews-more-row {
-  margin-top: 28px;
+  margin-top: 16px;
   display: flex;
   justify-content: center;
 }
@@ -2279,39 +2392,103 @@ html:not(.js) .wizard-stage {
 }
 
 /* --------------------------------------------------------------------------
-   6. Uniform Workshop Gallery Card Grid
+   6. Uneven Workshop Photo Wall (Pegboard Band)
    -------------------------------------------------------------------------- */
-.gallery-grid {
+.gallery-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  margin-bottom: clamp(28px, 4vw, 40px);
+  border-bottom: 2px solid var(--border-strong);
+}
+
+@media (min-width: 760px) {
+  .gallery-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 32px;
+  }
+}
+
+.gallery-head-main .section-lead {
+  margin-top: 10px;
+  max-width: 56ch;
+}
+
+.gallery-count-stamp {
+  flex: none;
+  display: inline-block;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1.5px solid var(--accent-text);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+@media (min-width: 760px) {
+  .gallery-count-stamp {
+    align-self: flex-end;
+  }
+}
+
+.gallery-grid.photo-wall {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
+  gap: 20px;
+  align-items: start;
 }
 
 @media (min-width: 560px) {
-  .gallery-grid {
+  .gallery-grid.photo-wall {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
+  }
+  .gallery-grid.photo-wall .wall-item-1 {
+    grid-column: 1 / -1;
   }
 }
 
 @media (min-width: 960px) {
-  .gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .gallery-grid.photo-wall {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 22px;
   }
+  .wall-item-1 { grid-column: span 8; }
+  .wall-item-2 { grid-column: span 4; }
+  .wall-item-3 { grid-column: span 7; }
+  .wall-item-4 { grid-column: span 5; margin-top: 22px; }
+  .wall-item-5 { grid-column: span 5; }
+  .wall-item-6 { grid-column: span 7; }
+  .wall-item-7 { grid-column: span 5; }
+  .wall-item-8 { grid-column: span 4; }
+  .wall-item-9 { grid-column: span 3; }
+  .wall-item-10 { grid-column: span 4; }
+  .wall-item-11 { grid-column: span 5; }
+  .wall-item-12 { grid-column: span 3; }
+  .wall-item-13 { grid-column: span 7; }
+  .wall-item-14 { grid-column: span 5; margin-top: 16px; }
 }
 
 .gallery-card {
   margin: 0;
+  padding: 8px 8px 0;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  box-shadow: var(--shadow-md);
   transition: border-color var(--dur-fast) var(--ease);
 }
 
 .gallery-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--ink-secondary);
 }
 
 .gallery-card[hidden] {
@@ -2321,16 +2498,14 @@ html:not(.js) .wizard-stage {
 .gallery-link {
   display: flex;
   flex-direction: column;
-  height: 100%;
   text-decoration: none;
   color: inherit;
 }
 
 .gallery-link img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 48%;
+  height: auto;
+  display: block;
 }
 
 .gallery-card-media {
@@ -2339,20 +2514,35 @@ html:not(.js) .wizard-stage {
 }
 
 .gallery-card-meta {
-  display: grid;
-  gap: 4px;
-  padding: 12px 16px 16px;
-  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 8px;
+  padding: 9px 4px 12px;
+  border-top: 1px dashed var(--border-strong);
   background: var(--surface);
 }
 
 .gallery-cat {
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--ink-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
   line-height: 1.3;
+}
+
+.gallery-cat::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  border: 1.5px solid var(--mat-green);
+  flex: none;
 }
 
 .gallery-title {
@@ -2373,13 +2563,17 @@ html:not(.js) .wizard-stage {
   display: none;
 }
 
+.gallery-more-row .btn-outline-light {
+  background: var(--surface);
+}
+
 /* Native Lightbox */
 .lightbox {
   width: min(94vw, 960px);
   max-height: 92dvh;
   padding: 0;
   border: 1px solid var(--border-on-deep);
-  border-radius: var(--radius-panel);
+  border-radius: 3px;
   background: var(--deep);
   color: var(--ink-on-deep);
   box-shadow: var(--shadow-lg);
@@ -2425,7 +2619,7 @@ html:not(.js) .wizard-stage {
   max-height: 62dvh;
   width: auto;
   max-width: 100%;
-  border-radius: var(--radius-ctrl);
+  border-radius: 2px;
   object-fit: contain;
 }
 
@@ -2437,45 +2631,64 @@ html:not(.js) .wizard-stage {
 }
 
 /* --------------------------------------------------------------------------
-   7. FAQ — Clean 2-Column Balanced Grid
+   7. FAQ — Asymmetric Ruled Editorial List
    -------------------------------------------------------------------------- */
-.faq-grid {
+.faq-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 28px 48px;
   align-items: start;
 }
 
 @media (min-width: 860px) {
-  .faq-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px 20px;
+  .faq-layout {
+    grid-template-columns: minmax(0, 0.68fr) minmax(0, 1.32fr);
+    gap: 32px 56px;
+  }
+  .faq-head {
+    position: sticky;
+    top: calc(var(--header-h) + 28px);
   }
 }
 
+.faq-head .section-lead {
+  margin-top: 14px;
+}
+
+.faq-list {
+  border-top: 2px solid var(--border-strong);
+  counter-reset: faq-idx;
+}
+
 .faq-item {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  padding-inline: 20px;
-  box-shadow: var(--shadow-sm);
+  border-bottom: 1px solid var(--border-strong);
+  counter-increment: faq-idx;
 }
 
 .faq-item summary {
   list-style: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 24px;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 56px;
+  gap: 12px;
+  min-height: 58px;
   padding: 16px 0;
   font-family: var(--font-display);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  letter-spacing: 0;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  line-height: 1.15;
   color: var(--ink);
   cursor: pointer;
   transition: color var(--dur-fast) var(--ease);
+}
+
+.faq-item summary::before {
+  content: counter(faq-idx, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .faq-item summary:hover {
@@ -2488,125 +2701,187 @@ html:not(.js) .wizard-stage {
 
 .faq-item summary::after {
   content: "+";
-  flex: none;
-  font-family: var(--font-body);
-  font-size: 1.25rem;
-  font-weight: 400;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
   color: var(--ink-muted);
-  transition: transform var(--dur-med) var(--ease);
-}
-
-.faq-item[open] summary {
-  border-bottom: 1px solid var(--border);
 }
 
 .faq-item[open] summary::after {
-  transform: rotate(45deg);
+  content: "\2212";
+  color: var(--accent-text);
 }
 
 .faq-body {
-  padding: 16px 12px 20px 0;
+  padding: 0 28px 20px 44px;
   color: var(--ink-secondary);
-  font-size: 0.9375rem;
+  font-size: 0.96rem;
   line-height: 1.55;
 }
 
 /* --------------------------------------------------------------------------
-   8. Merged Gretna Workshop Visit & Drop-Off Request Section
+   8. Gretna Workshop Visit (Posted Notice) & Repair Tag Section
    -------------------------------------------------------------------------- */
 .workshop-overview {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(28px, 4vw, 48px);
-  align-items: center;
+  align-items: start;
 }
 
 @media (min-width: 960px) {
   .workshop-overview {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
   }
 }
 
 .workshop-lead {
-  margin-top: 16px;
+  margin-top: 14px;
   max-width: 52ch;
   color: var(--ink-secondary);
 }
 
-.visit-status-wrap {
-  margin-top: 16px;
+/* Posted Shop-Hours Notice Board */
+.shop-notice {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 
-.fact-grid {
+.shop-notice-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 10px 18px;
+  background: #1F4430;
+  color: #F0ECE3;
+}
+
+.shop-notice-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #F0ECE3;
+}
+
+.shop-status-notice {
+  color: #F0ECE3;
+}
+
+.shop-status-notice.is-open::before {
+  background: #76C797;
+}
+
+.shop-status-notice.is-closed::before {
+  background: #F08A7E;
+}
+
+.shop-notice-body {
+  padding: 16px 18px 18px;
+}
+
+.notice-hours {
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1.5px dashed var(--border-strong);
+  display: grid;
+  gap: 8px;
+}
+
+.notice-hours-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.notice-hours-row dt {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.notice-hours-row dd {
+  margin: 0;
+}
+
+.notice-hours-row .notice-time {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.notice-notes {
   list-style: none;
-  margin: 24px 0 0;
+  margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 8px;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
 }
 
-@media (min-width: 540px) {
-  .fact-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.notice-notes li {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: baseline;
+}
+
+@media (max-width: 420px) {
+  .notice-notes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
   }
 }
 
-.fact-tile {
-  padding: 16px;
-  border-radius: var(--radius-ctrl);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-}
-
-.fact-tile svg {
-  width: 18px;
-  height: 18px;
-  margin-top: 2px;
-  color: var(--ink-muted);
-}
-
-.fact-tile strong {
-  display: block;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin-bottom: 4px;
-}
-
-.fact-tile span {
-  display: block;
-  font-size: 0.875rem;
-  color: var(--ink-secondary);
-  line-height: 1.4;
+.notice-k {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent-text);
 }
 
 .workshop-photo-frame {
   margin: 0;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  border: 1px solid var(--border);
+  padding: 8px 8px 0;
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
   background: var(--surface);
   box-shadow: var(--shadow-md);
 }
 
 .workshop-photo-frame img {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+  height: auto;
+  display: block;
 }
 
 .workshop-photo-cap {
-  padding: 12px 16px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-family: var(--font-body);
-  font-size: 0.8125rem;
+  margin-top: 8px;
+  padding: 10px 4px 12px;
+  border-top: 1px dashed var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
   font-weight: 500;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
