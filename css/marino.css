@@ -94,12 +94,6 @@
   --grommet-ring: #9B3626;
   --string-color: #9E8A64;
 
-  /* Enamel head badge */
-  --badge-enamel: #A6261E;
-  --badge-inner: #171816;
-  --badge-cream: #FCFBF8;
-  --badge-brass: #D8BE86;
-
   --positive: #224C34;
   --positive-on-deep: #76C797;
   --negative: #A6261E;
@@ -181,11 +175,6 @@
     --grommet-ring: #C4473A;
     --string-color: #A6936D;
 
-    --badge-enamel: #B02A21;
-    --badge-inner: #151513;
-    --badge-cream: #F5F2EC;
-    --badge-brass: #D8BE86;
-
     --positive: #76C797;
     --positive-on-deep: #76C797;
     --negative: #F08A7E;
@@ -245,11 +234,6 @@
   --manila-input-bg: rgba(15, 13, 10, 0.45);
   --grommet-ring: #C4473A;
   --string-color: #A6936D;
-
-  --badge-enamel: #B02A21;
-  --badge-inner: #151513;
-  --badge-cream: #F5F2EC;
-  --badge-brass: #D8BE86;
 
   --positive: #76C797;
   --positive-on-deep: #76C797;
@@ -650,7 +634,7 @@ a:hover {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   min-height: 44px;
   color: var(--header-ink);
   text-decoration: none;
@@ -661,25 +645,21 @@ a:hover {
   color: var(--accent-text);
 }
 
-.head-badge {
-  width: 40px;
-  height: 45px;
+.brand-mark {
+  width: 32px;
+  height: auto;
   flex: none;
-  display: block;
+  filter: none;
 }
 
-.head-badge-footer {
-  width: 56px;
-  height: 63px;
+:root[data-theme="dark"] .brand-mark {
+  filter: invert(0.94);
 }
 
-.brand-lockup,
-.footer-lockup {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  line-height: 1;
-  gap: 2px;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .brand-mark {
+    filter: invert(0.94);
+  }
 }
 
 .brand-name {
@@ -690,20 +670,6 @@ a:hover {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.brand-sub {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--header-ink-muted);
-}
-
-@media (max-width: 429px) {
-  .brand-sub {
-    display: none;
-  }
 }
 
 .header-actions {
@@ -808,9 +774,8 @@ a:hover {
   .brand {
     gap: 8px;
   }
-  .head-badge {
-    width: 34px;
-    height: 38px;
+  .brand-mark {
+    width: 28px;
   }
   .brand-name {
     font-size: 1.0625rem;
@@ -3307,23 +3272,21 @@ a.contact-v:hover {
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+}
+
+.footer-mark {
+  width: 36px;
+  height: auto;
+  filter: invert(0.94);
 }
 
 .footer-name {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: 700;
   letter-spacing: 0.005em;
   color: var(--ink-on-deep);
-}
-
-.footer-sub {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: var(--ink-on-deep-muted);
 }
 
 .footer-links {
