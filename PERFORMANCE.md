@@ -1,17 +1,27 @@
-# Site refresh
+# Site Architecture & Performance
 
-The five public pages remain static HTML with the existing Bootstrap layout and icon styles. `css/refresh.css` provides the conservative visual updates and displays the single-image heroes without Flexslider. Navigation stays visible on phones and works without JavaScript.
+Marino Bicycle Clinic is a dependency-free, static single-page website (`index.html`) deployed on GitHub Pages from the repository root (`CNAME` preserved). Legacy vendor libraries (Bootstrap, jQuery, FlexSlider, Magnific Popup, Waypoints, Animate.css, Modernizr, Respond.js, `sass/`, and legacy icon fonts) have been removed. `LICENSE`, `README.txt`, `favicon.ico`, original gallery photos, and archived pages under `hidden/` remain intact.
 
-Home, services, contact, and photos load no local JavaScript (previously approximately 200 KB per page). The reviews page retains jQuery because the legacy Google reviews embed could depend on it. Existing review embeds and Cloudflare analytics are preserved. Vendor files and the original theme remain available for the archived pages under `hidden/`.
+## Assets
 
-## Images
+- **CSS:** Single stylesheet (`css/marino.css`) with deep-spruce, warm-paper, and mint design tokens across light and dark modes (`prefers-color-scheme` + `localStorage["marino-theme"]`).
+- **JavaScript:** Single deferred vanilla script (`js/site.js`) plus a tiny inline theme-init script in `<head>` to prevent flash of the wrong theme. Handles the full-height mobile menu, 3-question Ride-Ready Check, searchable repair price list (mobile accordions / desktop grid), 6-to-14 photo showcase toggle, swipeable native `<dialog>` lightbox, desktop-only review marquee, native Worker `fetch()` form submission (`/api/contact`) with inline feedback, silent live Google review metric hydration (`/api/reviews`), live Central Time shop status, mobile floating `Book now` button, and subtle `IntersectionObserver` reveals.
+- **Fonts:** Self-hosted Latin `.woff2` files in `fonts/` with `font-display: swap`:
+  - `bricolage-grotesque-latin.woff2` (variable 600–800, display)
+  - `source-sans-3-latin.woff2` (variable 400–700, body)
+  - `space-grotesk-latin.woff2` (variable 500–700, labels & tabular prices)
+- **Images:** Responsive `<picture>` elements with AVIF and WebP `srcset` variants (`600w` + full width for `images/gallery/display/1–14`; `800w` + `1484w` for `images/hero/home-bench`), plus a resized WebP copy for the brand mark (`images/bicycle-128.webp`). Hero is preloaded with `fetchpriority="high"`; below-the-fold images lazy-load with explicit `width`/`height` attributes.
+- **Favicons:** Vector `favicon.svg` (deep spruce rounded badge with mint bicycle mark), `favicon-32x32.png`, multi-resolution `favicon.ico` (16×16, 32×32, 48×48 PNG-encoded), and `apple-touch-icon.png` (180×180).
+- **Contact form backend:** Native Cloudflare Worker (`marino-contact`, source in `workers/contact/`) mounted at `/api/contact` on `marinobicycleclinic.com` and `www.marinobicycleclinic.com`. Uses a `send_email` binding (Cloudflare Email Sending) with `cf-bounce` SPF/DKIM/MX records to deliver submissions to `tanbri53@gmail.com` with honeypot filtering, origin checks, input bounds, and structured logs/traces.
+- **Live Google review metrics backend:** Native Cloudflare Worker (`marino-reviews`, source in `workers/reviews/`) mounted at `/api/reviews` on `marinobicycleclinic.com` and `www.marinobicycleclinic.com`. Queries Google Places API (New) with field mask `rating,userRatingCount` (Enterprise SKU free cap), caches the result globally in Workers KV (`marino-reviews-cache`, binding `REVIEWS_CACHE`) for 24 hours, reads the API key from the `GOOGLE_PLACES_API_KEY` Worker Secret, and falls back gracefully to static `4.9` / `118` metrics until configured or during upstream outages.
+- **Third-party embeds:** The interactive Google Map is always loaded with `loading="lazy"` and adapts to dark mode via CSS filter inversion with hue rotation. Cloudflare Web Analytics beacon is preserved.
 
-Original images are retained. Public heroes use adjacent WebP copies, with a maximum dimension of 1600 pixels. Gallery display copies live in `images/gallery/display/`, have a maximum dimension of 1200 pixels, and total approximately 2.3 MB instead of 36.3 MB for the 13 originals used by the page. Below-fold gallery images and the contact map load lazily; gallery dimensions reserve space before loading.
+## Structured Data & SEO
 
-When replacing a photo, update its display copy as well. Preserve orientation, resize proportionally, and encode WebP at approximately quality 82 (heroes use 85, services uses 80). Update the HTML width and height when the image's aspect ratio changes. The full-resolution originals remain available at their existing URLs.
+- JSON-LD uses `["LocalBusiness", "BicycleStore"]` with telephone, email, Gretna/Omaha `areaServed` (no street address published), `openingHoursSpecification`, `priceRange: "$"`, and `aggregateRating: 4.9 / 118` (owner should confirm against Google Business Profile before launch).
+- Includes canonical URL, Open Graph tags, and Twitter card metadata.
 
-## Verification
+## Pre-Launch Owner Checks
 
-Locally checked all five pages in Chrome at 1440, 390, and 320 pixels, with JavaScript enabled and disabled. Navigation and hero text remain visible, local assets load, and there is no horizontal document overflow. Desktop and phone screenshots were inspected. Form endpoints and fields, existing navigation links, and service prices were compared with the starting pages. No contact-form submission was sent.
-
-Remote fonts, reviews, maps, and analytics were excluded from the local layout checks; live third-party rendering is not verified. These checks establish local behavior and asset reductions, rather than a measured production load-time or Lighthouse score.
+1. Add the `GOOGLE_PLACES_API_KEY` secret to the `marino-reviews` Worker in **Cloudflare Dashboard → Workers & Pages → `marino-reviews` → Settings → Variables and Secrets** so `/api/reviews` switches from static fallback to live Google Places metrics.
+2. Click the Cloudflare verification email sent to `tanbri53@gmail.com` so the Worker's `send_email` binding can deliver live form submissions.

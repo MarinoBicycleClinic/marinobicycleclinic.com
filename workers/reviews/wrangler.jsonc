@@ -1,0 +1,43 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "marino-reviews",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-23",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "persist": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true
+    }
+  },
+  "routes": [
+    {
+      "pattern": "marinobicycleclinic.com/api/reviews",
+      "zone_name": "marinobicycleclinic.com"
+    },
+    {
+      "pattern": "www.marinobicycleclinic.com/api/reviews",
+      "zone_name": "marinobicycleclinic.com"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "REVIEWS_CACHE",
+      "id": "3adaab887b134a039b60b8838d09357a"
+    }
+  ],
+  "vars": {
+    "PLACE_ID": "ChIJP0u9pFPxk4cR52FESaziWdw",
+    "FALLBACK_RATING": "4.9",
+    "FALLBACK_REVIEW_COUNT": "118"
+  }
+  // Configure GOOGLE_PLACES_API_KEY as a Worker Secret in Cloudflare Dashboard
+  // or via `wrangler secret put GOOGLE_PLACES_API_KEY` (never commit it here).
+}
