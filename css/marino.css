@@ -90,7 +90,15 @@
   --manila-border: #C0AD82;
   --manila-ink: #221D16;
   --manila-muted: #594C39;
+  --manila-accent: #9B221A;
+  --manila-green: #224C34;
   --manila-input-bg: rgba(252, 251, 248, 0.65);
+  --manila-input-bg-focus: #FCFBF8;
+  --manila-input-ink: #221D16;
+  --manila-input-placeholder: #594C39;
+  --manila-input-border: rgba(89, 76, 57, 0.28);
+  --manila-input-line: #221D16;
+  --manila-input-scheme: light;
   --grommet-ring: #9B3626;
   --string-color: #9E8A64;
 
@@ -166,14 +174,22 @@
     --mat-green-soft: rgba(118, 199, 151, 0.12);
     --mat-green-on-deep: #76C797;
 
-    --manila: #28231B;
-    --manila-stub: #211D16;
-    --manila-border: #554936;
-    --manila-ink: #F2ECE0;
-    --manila-muted: #BEB39F;
-    --manila-input-bg: rgba(15, 13, 10, 0.45);
-    --grommet-ring: #C4473A;
-    --string-color: #A6936D;
+    --manila: #E4D5B3;
+    --manila-stub: #D8C7A0;
+    --manila-border: #A89468;
+    --manila-ink: #1F1A14;
+    --manila-muted: #4C4030;
+    --manila-accent: #8F1E17;
+    --manila-green: #1D4730;
+    --manila-input-bg: #1E1C18;
+    --manila-input-bg-focus: #151412;
+    --manila-input-ink: #F2ECE0;
+    --manila-input-placeholder: #A69D8E;
+    --manila-input-border: #4A4235;
+    --manila-input-line: #0F0E0C;
+    --manila-input-scheme: dark;
+    --grommet-ring: #9B3626;
+    --string-color: #B29E76;
 
     --positive: #76C797;
     --positive-on-deep: #76C797;
@@ -226,14 +242,22 @@
   --mat-green-soft: rgba(118, 199, 151, 0.12);
   --mat-green-on-deep: #76C797;
 
-  --manila: #28231B;
-  --manila-stub: #211D16;
-  --manila-border: #554936;
-  --manila-ink: #F2ECE0;
-  --manila-muted: #BEB39F;
-  --manila-input-bg: rgba(15, 13, 10, 0.45);
-  --grommet-ring: #C4473A;
-  --string-color: #A6936D;
+  --manila: #E4D5B3;
+  --manila-stub: #D8C7A0;
+  --manila-border: #A89468;
+  --manila-ink: #1F1A14;
+  --manila-muted: #4C4030;
+  --manila-accent: #8F1E17;
+  --manila-green: #1D4730;
+  --manila-input-bg: #1E1C18;
+  --manila-input-bg-focus: #151412;
+  --manila-input-ink: #F2ECE0;
+  --manila-input-placeholder: #A69D8E;
+  --manila-input-border: #4A4235;
+  --manila-input-line: #0F0E0C;
+  --manila-input-scheme: dark;
+  --grommet-ring: #9B3626;
+  --string-color: #B29E76;
 
   --positive: #76C797;
   --positive-on-deep: #76C797;
@@ -2904,9 +2928,9 @@ html:not(.js) .wizard-stage {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.01em;
-  color: var(--accent-text);
+  color: var(--manila-accent);
   padding: 4px 12px;
-  border: 1.5px solid var(--accent-text);
+  border: 1.5px solid var(--manila-accent);
   border-radius: 2px;
   white-space: nowrap;
 }
@@ -2954,11 +2978,12 @@ html:not(.js) .wizard-stage {
   width: 100%;
   min-height: 44px;
   padding: 12px 12px;
+  color-scheme: var(--manila-input-scheme);
   border-radius: 2px 2px 0 0;
-  border: 1px solid rgba(89, 76, 57, 0.28);
-  border-bottom: 2px solid var(--manila-ink);
+  border: 1px solid var(--manila-input-border);
+  border-bottom: 2px solid var(--manila-input-line);
   background: var(--manila-input-bg);
-  color: var(--manila-ink);
+  color: var(--manila-input-ink);
   font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.45;
@@ -2972,17 +2997,33 @@ html:not(.js) .wizard-stage {
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: var(--manila-muted);
-  opacity: 0.85;
+  color: var(--manila-input-placeholder);
+  opacity: 1;
 }
 
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  outline: 2px solid var(--accent-text);
+  outline: 2px solid var(--manila-accent);
   outline-offset: 2px;
-  border-bottom-color: var(--accent-text);
-  background: var(--surface);
+  border-bottom-color: var(--manila-accent);
+  background: var(--manila-input-bg-focus);
+}
+
+.form-card.repair-tag :focus-visible {
+  outline-color: var(--manila-accent);
+}
+
+.form-card.repair-tag .btn-accent {
+  background: #A6261E;
+  border-color: #A6261E;
+  color: #FCFBF8;
+}
+
+.form-card.repair-tag .btn-accent:hover {
+  background: #8C1E17;
+  border-color: #8C1E17;
+  color: #FCFBF8;
 }
 
 .hp-field {
@@ -3022,14 +3063,14 @@ html:not(.js) .wizard-stage {
 }
 
 .form-status.is-success {
-  background: var(--mat-green-soft);
-  border: 2px solid var(--mat-green);
+  background: rgba(29, 71, 48, 0.14);
+  border: 2px solid var(--manila-green);
   color: var(--manila-ink);
 }
 
 .form-status.is-error {
-  background: rgba(166, 38, 30, 0.12);
-  border: 2px solid var(--accent);
+  background: rgba(143, 30, 23, 0.14);
+  border: 2px solid var(--manila-accent);
   color: var(--manila-ink);
 }
 
@@ -3040,8 +3081,12 @@ html:not(.js) .wizard-stage {
 }
 
 .form-reassure a {
-  color: var(--accent-text);
+  color: var(--manila-accent);
   font-weight: 600;
+}
+
+.form-reassure a:hover {
+  color: var(--manila-ink);
 }
 
 /* Perforated Tear-Off Claim Stub */
@@ -3103,7 +3148,7 @@ html:not(.js) .wizard-stage {
   font-size: 1.15rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  color: var(--accent-text);
+  color: var(--manila-accent);
 }
 
 .stub-info {
