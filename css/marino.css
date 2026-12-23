@@ -317,6 +317,14 @@ a:hover {
   color: var(--ink);
 }
 
+.band-deep .display-xl {
+  color: var(--ink-on-deep);
+}
+
+.hl-accent {
+  color: var(--accent-on-deep);
+}
+
 .display-lg {
   font-size: clamp(1.9rem, 3.8vw, 2.85rem);
   line-height: 1.07;
@@ -447,6 +455,18 @@ a:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
   color: var(--accent-ink);
+}
+
+.band-deep .btn-accent {
+  background: #863834;
+  border-color: #863834;
+  color: #FFFFFF;
+}
+
+.band-deep .btn-accent:hover {
+  background: #9C443F;
+  border-color: #9C443F;
+  color: #FFFFFF;
 }
 
 .btn-outline-deep {
@@ -875,24 +895,64 @@ html:not(.js) .nav-mobile-footer {
 }
 
 /* --------------------------------------------------------------------------
-   2. Framed Editorial Split Hero
+   2. Full-Bleed Hero (Charcoal + Warm Brown/Burgundy)
    -------------------------------------------------------------------------- */
 .hero {
-  padding-block: clamp(32px, 5vw, 64px);
-  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: clamp(500px, 76svh, 700px);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 52px);
-  align-items: center;
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
 }
 
-@media (min-width: 900px) {
-  .hero-grid {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+.hero-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 46%;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 23, 26, 0.86) 0%,
+    rgba(30, 34, 38, 0.78) 54%,
+    rgba(20, 23, 26, 0.92) 100%
+  );
+}
+
+@media (min-width: 760px) {
+  .hero-scrim {
+    background: linear-gradient(
+      95deg,
+      rgba(20, 23, 26, 0.94) 0%,
+      rgba(30, 34, 38, 0.82) 44%,
+      rgba(30, 34, 38, 0.34) 72%,
+      rgba(20, 23, 26, 0.14) 100%
+    );
   }
+}
+
+.hero-body {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(36px, 8vw, 96px) clamp(28px, 5vw, 60px);
+}
+
+.hero-content {
+  max-width: 40rem;
 }
 
 .hero-eyebrow-row {
@@ -923,6 +983,12 @@ html:not(.js) .nav-mobile-footer {
   line-height: 1.2;
 }
 
+.shop-status-hero {
+  border-color: var(--border-on-deep);
+  background: rgba(20, 23, 26, 0.68);
+  color: var(--ink-on-deep);
+}
+
 .shop-status[hidden] {
   display: none;
 }
@@ -936,6 +1002,10 @@ html:not(.js) .nav-mobile-footer {
   flex: none;
 }
 
+.shop-status-hero::before {
+  background: var(--ink-on-deep-muted);
+}
+
 .shop-status.is-open::before {
   background: var(--open-dot);
 }
@@ -945,18 +1015,18 @@ html:not(.js) .nav-mobile-footer {
 }
 
 .hero-sub {
-  margin-top: 18px;
-  max-width: 48ch;
-  font-size: clamp(1.06rem, 1.35vw, 1.18rem);
-  line-height: 1.54;
-  color: var(--ink-muted);
+  margin-top: 20px;
+  max-width: 46ch;
+  font-size: clamp(1.06rem, 1.5vw, 1.2rem);
+  line-height: 1.52;
+  color: var(--ink-on-deep-muted);
 }
 
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 26px;
+  margin-top: 28px;
 }
 
 .hero-trust {
@@ -965,25 +1035,25 @@ html:not(.js) .nav-mobile-footer {
   align-items: center;
   gap: 4px 8px;
   min-height: 44px;
-  margin-top: 18px;
-  color: var(--ink-muted);
+  margin-top: 20px;
+  color: var(--ink-on-deep-muted);
   font-size: 0.94rem;
   font-weight: 600;
   text-decoration: none;
 }
 
 .hero-trust:hover {
-  color: var(--ink);
+  color: var(--ink-on-deep);
 }
 
 .trust-stars {
-  color: var(--star);
+  color: var(--star-on-deep);
   letter-spacing: 0.06em;
   line-height: 1;
 }
 
 .trust-score {
-  color: var(--ink);
+  color: var(--ink-on-deep);
   font-variant-numeric: tabular-nums;
 }
 
@@ -991,45 +1061,14 @@ html:not(.js) .nav-mobile-footer {
   opacity: 0.55;
 }
 
-.hero-photo-frame {
-  margin: 0;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-}
-
-.hero-photo-frame img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center 46%;
-}
-
-.hero-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 11px 16px;
-  background: var(--surface);
-  border-top: 1px solid var(--border);
-  font-family: var(--font-label);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ink-muted);
-}
-
-/* Bordered 3-column summary card */
+/* Translucent 3-column bottom hero strip */
 .hero-strip {
-  margin-top: clamp(28px, 4vw, 44px);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
+  position: relative;
+  z-index: 2;
+  background: rgba(20, 23, 26, 0.84);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-on-deep);
 }
 
 .hero-strip-grid {
@@ -1048,16 +1087,11 @@ html:not(.js) .nav-mobile-footer {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  min-height: 54px;
-  padding: 15px 20px;
-  color: var(--ink);
+  min-height: 50px;
+  padding: 13px 0;
+  color: var(--ink-on-deep);
   text-decoration: none;
-  border-bottom: 1px solid var(--border);
-  transition: background-color var(--dur-fast) var(--ease);
-}
-
-.strip-item:hover {
-  background: var(--paper);
+  border-bottom: 1px solid rgba(245, 242, 236, 0.12);
 }
 
 .strip-item:last-child {
@@ -1070,11 +1104,15 @@ html:not(.js) .nav-mobile-footer {
     align-items: flex-start;
     justify-content: center;
     gap: 3px;
-    padding: 18px 24px;
+    padding: 15px 22px 15px 0;
     border-bottom: 0;
-    border-right: 1px solid var(--border);
+    border-right: 1px solid rgba(245, 242, 236, 0.14);
+  }
+  .strip-item + .strip-item {
+    padding-left: 22px;
   }
   .strip-item:last-child {
+    padding-right: 0;
     border-right: 0;
   }
 }
@@ -1085,17 +1123,17 @@ html:not(.js) .nav-mobile-footer {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent-text);
+  color: var(--accent-on-deep);
 }
 
 .strip-value {
   font-weight: 700;
-  font-size: 1rem;
-  color: var(--ink);
+  font-size: 0.98rem;
+  color: var(--ink-on-deep);
 }
 
 .strip-item:hover .strip-value {
-  color: var(--accent-text);
+  color: var(--accent-on-deep);
 }
 
 /* --------------------------------------------------------------------------

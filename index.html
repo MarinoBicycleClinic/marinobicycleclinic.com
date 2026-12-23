@@ -84,9 +84,9 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/source-sans-3-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-latin.woff2" crossorigin>
-  <link rel="preload" as="image" type="image/avif" href="images/hero/home-bench.avif" imagesrcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" imagesizes="(min-width: 900px) 46vw, 94vw" fetchpriority="high">
+  <link rel="preload" as="image" type="image/avif" href="images/hero/home-bench.avif" imagesrcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/marino.css?v=workshop-2">
+  <link rel="stylesheet" href="css/marino.css?v=workshop-3">
   <script defer src="js/site.js?v=workshop-1"></script>
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -173,65 +173,62 @@
 
   <main id="main-content">
     <!-- ==================================================================
-         2. FRAMED EDITORIAL SPLIT HERO (Warm Linen Band)
+         2. HERO — Charcoal + Full-Bleed Bench Photo
          ================================================================== -->
-    <section class="hero band-paper" aria-labelledby="hero-title">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-content">
-            <div class="hero-eyebrow-row">
-              <p class="eyebrow">Gretna, NE &middot; Omaha Area</p>
-              <span class="shop-status" data-shop-status hidden></span>
-            </div>
+    <section class="hero band-deep" aria-labelledby="hero-title">
+      <picture class="hero-media">
+        <source type="image/avif" srcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" sizes="100vw">
+        <source type="image/webp" srcset="images/hero/home-bench-800.webp 800w, images/hero/home-bench.webp 1484w" sizes="100vw">
+        <img class="hero-bg" src="images/hero/home-bench.webp" width="1484" height="1118" fetchpriority="high" decoding="async" alt="Specialized Dolce road bike clamped on the repair stand in front of a red tool chest and pegboard">
+      </picture>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-            <h1 id="hero-title" class="display-xl">Honest bike repair from a one-man bench.</h1>
-
-            <p class="hero-sub">
-              Tune-ups, flat fixes, overhauls, and adjustments for bicycles, e-bikes, mopeds, and scooters&mdash;done personally by Ross.
-            </p>
-
-            <div class="hero-cta">
-              <a class="btn btn-accent" href="sms:+14026775957">Text (402) 677-5957</a>
-              <a class="btn btn-outline-light" href="#pricing">See posted prices</a>
-            </div>
-
-            <a class="hero-trust" href="#reviews">
-              <span class="trust-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span class="trust-score" data-google-rating>4.9</span>
-              <span class="trust-sep" aria-hidden="true">&middot;</span>
-              <span><span data-google-count>118</span> Google reviews</span>
-              <span class="trust-sep" aria-hidden="true">&middot;</span>
-              <span>Nextdoor Neighborhood Favorite</span>
-            </a>
+      <div class="container hero-body">
+        <div class="hero-content">
+          <div class="hero-eyebrow-row">
+            <p class="eyebrow eyebrow-deep">Bike repair &middot; Gretna, NE &middot; Omaha area</p>
+            <span class="shop-status shop-status-hero" data-shop-status hidden></span>
           </div>
 
-          <figure class="hero-photo-frame">
-            <picture>
-              <source type="image/avif" srcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" sizes="(min-width: 900px) 46vw, 94vw">
-              <source type="image/webp" srcset="images/hero/home-bench-800.webp 800w, images/hero/home-bench.webp 1484w" sizes="(min-width: 900px) 46vw, 94vw">
-              <img src="images/hero/home-bench.webp" width="1484" height="1118" fetchpriority="high" decoding="async" alt="Specialized Dolce road bike clamped on the repair stand in front of a red tool chest and pegboard">
-            </picture>
-            <figcaption class="hero-caption">
-              <span>Ross&rsquo;s Gretna bench &middot; Serving Gretna &amp; the Omaha area</span>
-            </figcaption>
-          </figure>
+          <h1 id="hero-title" class="display-xl">
+            One mechanic.<br>
+            <span class="hl-accent">Zero runaround.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Repairs, tune-ups, alterations and cleaning for bicycles, plus e-bikes, mopeds and scooters.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="sms:+14026775957">Text me</a>
+            <a class="btn btn-outline-deep" href="tel:+14026775957">Call (402) 677-5957</a>
+          </div>
+
+          <a class="hero-trust" href="#reviews">
+            <span class="trust-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            <span class="trust-score" data-google-rating>4.9</span>
+            <span class="trust-sep" aria-hidden="true">&middot;</span>
+            <span><span data-google-count>118</span> Google reviews</span>
+            <span class="trust-sep" aria-hidden="true">&middot;</span>
+            <span>Nextdoor Neighborhood Favorite</span>
+          </a>
         </div>
+      </div>
 
-        <div class="hero-strip">
-          <div class="hero-strip-grid">
-            <a class="strip-item" href="#pricing">
-              <span class="strip-label">Flat tire fix</span>
-              <span class="strip-value">Tube / tire install <span class="mono-num">$8</span></span>
-            </a>
-            <a class="strip-item" href="#pricing">
-              <span class="strip-label">Seasonal tune-ups</span>
-              <span class="strip-value">Starting at <span class="mono-num">$60</span></span>
-            </a>
-            <a class="strip-item" href="#visit">
-              <span class="strip-label">Drop-off hours</span>
-              <span class="strip-value">Mon&ndash;Fri 10&ndash;8 &middot; Sat 12&ndash;5</span>
-            </a>
-          </div>
+      <div class="hero-strip">
+        <div class="container hero-strip-grid">
+          <a class="strip-item" href="#pricing">
+            <span class="strip-label">Flat tire?</span>
+            <span class="strip-value">Tube install <span class="mono-num">$8</span></span>
+          </a>
+          <a class="strip-item" href="#pricing">
+            <span class="strip-label">Seasonal service</span>
+            <span class="strip-value">Tune-ups from <span class="mono-num">$60</span></span>
+          </a>
+          <a class="strip-item" href="#visit">
+            <span class="strip-label">Gretna home shop</span>
+            <span class="strip-value">Open 6 days a week</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1028,7 +1025,7 @@
             <p class="eyebrow">Gretna Home Workshop</p>
             <h2 id="visit-title" class="display-lg">One bench in Gretna, open six days a week.</h2>
             <p class="workshop-lead">
-              I opened Marino Bicycle Clinic to bring careful, honest repairs to neighbors across Gretna and the Omaha area. Every bike stays with one mechanic, and I use original parts whenever I can so it rides like it should.
+              I opened Marino Bicycle Clinic to bring careful, honest repairs to neighbors across Gretna and the Omaha area. I work on every bike myself, and I use original parts whenever I can so it rides like it should.
             </p>
 
             <div class="visit-status-wrap">
