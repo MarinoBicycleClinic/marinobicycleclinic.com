@@ -524,19 +524,34 @@
     var form = document.querySelector('[data-contact-form]');
     if (!form) return;
 
+    var SUCCESS_MESSAGE = 'Got it — I received your request and will get back to you to set a drop-off time.';
+    var cardEl = form.closest('#contact-form-card') || form.parentElement;
+    var introEl = cardEl ? cardEl.querySelector('[data-form-intro]') : null;
+    var successEl = cardEl ? cardEl.querySelector('[data-form-success]') : null;
+    var successMsgEl = successEl ? successEl.querySelector('[data-form-success-msg]') : null;
+    var anotherBtn = successEl ? successEl.querySelector('[data-form-another]') : null;
     var submitBtn = form.querySelector('[data-form-submit]');
     var statusEl = form.querySelector('[data-form-status]');
     var turnstileEl = form.querySelector('[data-turnstile-widget]');
     var sitekey = turnstileEl ? turnstileEl.getAttribute('data-sitekey') : '';
     var widgetId = null;
     var turnstileToken = '';
+    var isSubmitted = false;
 
     function getTurnstileTheme() {
       return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
     }
 
+    function removeTurnstile() {
+      if (widgetId !== null && window.turnstile && typeof window.turnstile.remove === 'function') {
+        window.turnstile.remove(widgetId);
+      }
+      widgetId = null;
+      turnstileToken = '';
+    }
+
     function renderTurnstile() {
-      if (!turnstileEl || !sitekey || widgetId !== null) return;
+      if (isSubmitted || !turnstileEl || !sitekey || widgetId !== null) return;
       if (!window.turnstile || typeof window.turnstile.render !== 'function') return;
       widgetId = window.turnstile.render(turnstileEl, {
         sitekey: sitekey,
@@ -555,6 +570,63 @@
       });
     }
 
+    function showStatus(type, message) {
+      if (!statusEl) return;
+      statusEl.className = 'form-status ' + (type === 'success' ? 'is-success' : 'is-error');
+      statusEl.textContent = message;
+      statusEl.hidden = false;
+    }
+
+    function showSuccess(shouldFocusAndScroll) {
+      if (!successEl) {
+        showStatus('success', SUCCESS_MESSAGE);
+        return;
+      }
+      isSubmitted = true;
+      if (statusEl) statusEl.hidden = true;
+      if (introEl) introEl.hidden = true;
+      form.hidden = true;
+      removeTurnstile();
+      if (successMsgEl) successMsgEl.textContent = SUCCESS_MESSAGE;
+      successEl.hidden = false;
+
+      if (shouldFocusAndScroll) {
+        successEl.focus({ preventScroll: true });
+        if (cardEl && typeof cardEl.getBoundingClientRect === 'function') {
+          var rect = cardEl.getBoundingClientRect();
+          if (rect.top < 72 || rect.top > window.innerHeight * 0.75) {
+            var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            cardEl.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+          }
+        }
+      }
+    }
+
+    function showForm() {
+      isSubmitted = false;
+      if (successEl) successEl.hidden = true;
+      if (statusEl) statusEl.hidden = true;
+      if (introEl) introEl.hidden = false;
+      form.hidden = false;
+      renderTurnstile();
+      var firstInput = form.querySelector('input, select, textarea');
+      if (firstInput && typeof firstInput.focus === 'function') {
+        firstInput.focus();
+      }
+    }
+
+    if (anotherBtn) {
+      anotherBtn.addEventListener('click', showForm);
+    }
+
+    try {
+      if (new URLSearchParams(window.location.search).get('sent') === '1') {
+        showSuccess(false);
+      }
+    } catch (e) {
+      // Ignore query parsing errors in restricted environments.
+    }
+
     window.onMarinoTurnstileLoad = renderTurnstile;
     renderTurnstile();
     window.addEventListener('load', renderTurnstile);
@@ -564,24 +636,9 @@
         window.turnstile.remove(widgetId);
         widgetId = null;
         turnstileToken = '';
-        renderTurnstile();
+        if (!isSubmitted) renderTurnstile();
       }
     });
-
-    function showStatus(type, message) {
-      if (!statusEl) return;
-      statusEl.className = 'form-status ' + (type === 'success' ? 'is-success' : 'is-error');
-      statusEl.textContent = message;
-      statusEl.hidden = false;
-    }
-
-    try {
-      if (new URLSearchParams(window.location.search).get('sent') === '1') {
-        showStatus('success', 'Got it — I received your request and will get back to you to set a drop-off time.');
-      }
-    } catch (e) {
-      // Ignore query parsing errors in restricted environments.
-    }
 
     if (typeof window.fetch !== 'function') return;
 
@@ -630,7 +687,7 @@
           return response.json().catch(function () { return {}; }).then(function (data) {
             if (response.ok && data.ok !== false) {
               form.reset();
-              showStatus('success', 'Got it — I received your request and will get back to you to set a drop-off time.');
+              showSuccess(true);
             } else {
               var msg = (data && data.error) || 'Something went wrong sending the form. Please text or call (402) 677-5957 instead.';
               showStatus('error', msg);
@@ -642,7 +699,7 @@
         })
         .finally(function () {
           turnstileToken = '';
-          if (widgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+          if (!isSubmitted && widgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
             window.turnstile.reset(widgetId);
           }
           if (submitBtn) {
