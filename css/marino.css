@@ -2829,9 +2829,16 @@ html:not(.js) .wizard-stage {
 
 @media (min-width: 960px) {
   .contact-grid {
-    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
-    gap: clamp(32px, 4vw, 44px);
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 36px;
   }
+}
+
+.contact-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
 }
 
 .form-card.repair-tag {
@@ -2849,7 +2856,7 @@ html:not(.js) .wizard-stage {
 
 @media (min-width: 960px) {
   .form-card.repair-tag {
-    grid-template-columns: minmax(0, 1fr) 156px;
+    grid-template-columns: minmax(0, 1fr) 148px;
     transform: rotate(-0.6deg);
     transform-origin: 48px 18px;
   }
@@ -3303,12 +3310,13 @@ a.contact-v:hover {
   overflow: hidden;
   border: 1.5px solid var(--border-strong);
   background: var(--surface-alt);
+  box-shadow: var(--shadow-sm);
 }
 
 .map-frame iframe {
   display: block;
   width: 100%;
-  height: 300px;
+  height: 360px;
   border: 0;
 }
 
