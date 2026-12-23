@@ -207,6 +207,7 @@
 
     function showStep(step, focusHeading) {
       currentStep = step;
+      root.setAttribute('data-current-step', String(step));
       Object.keys(steps).forEach(function (k) {
         if (steps[k]) steps[k].hidden = String(step) !== k;
       });
@@ -216,7 +217,7 @@
       if (progressFill) progressFill.style.transform = 'scaleX(' + (pct / 100) + ')';
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(valNow));
       if (stepLabel) {
-        stepLabel.textContent = step === 'result' ? 'Recommendation' : 'Step ' + step + ' of 3';
+        stepLabel.textContent = step === 'result' ? 'Diagnosis / Rx' : 'Step ' + step + ' of 3';
       }
       if (topReset) {
         topReset.hidden = step === 1 && !state.q1;

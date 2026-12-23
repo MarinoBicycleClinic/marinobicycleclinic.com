@@ -533,13 +533,12 @@
     </section>
 
     <!-- ==================================================================
-         4. INTERACTIVE EXPLAINER — Ride-Ready Check (2-Column Split, Paper Band)
+         4. CLINIC INTAKE FORM — Ride-Ready Check (2-Column Split, Paper Band)
          ================================================================== -->
     <section id="ride-check" class="section band-paper" aria-labelledby="ride-check-title">
       <div class="container">
         <div class="wizard-split">
           <div class="wizard-intro">
-            <p class="eyebrow">Repair matcher</p>
             <h2 id="ride-check-title" class="display-lg">Not sure which service fits?</h2>
             <p class="section-lead">
               Answer three quick questions about your bike and I&rsquo;ll point you toward a starting point &mdash; no bike-part vocabulary required
@@ -547,19 +546,35 @@
             <a class="text-link" href="sms:+14026775957">Or text Ross directly &rarr;</a>
           </div>
 
-          <div class="wizard-card" data-ride-check>
-            <div class="wizard-top">
-              <span class="work-tag" data-wizard-step-label>Step 1 of 3</span>
-              <button class="wizard-reset" type="button" data-wizard-reset hidden>Start over</button>
-            </div>
-            <div class="wizard-progress" role="progressbar" aria-label="Ride-Ready Check progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" data-wizard-progress>
-              <div class="wizard-progress-fill" data-wizard-progress-fill></div>
-            </div>
+          <div class="wizard-card intake-sheet" data-ride-check data-current-step="1">
+            <header class="intake-header">
+              <div class="wizard-top">
+                <div class="intake-id">
+                  <span class="intake-badge">Clinic Intake</span>
+                  <span class="intake-form-code" aria-hidden="true">Form MBC-03</span>
+                </div>
+                <div class="intake-status-right">
+                  <span class="intake-step-label" data-wizard-step-label>Step 1 of 3</span>
+                  <button class="wizard-reset" type="button" data-wizard-reset hidden>Start over</button>
+                </div>
+              </div>
+
+              <div class="wizard-progress intake-progress" role="progressbar" aria-label="Ride-Ready Check progress" aria-valuemin="0" aria-valuemax="3" aria-valuenow="1" data-wizard-progress>
+                <div class="intake-tabs" aria-hidden="true">
+                  <span class="intake-tab intake-tab-1"><span>01</span> Last tune</span>
+                  <span class="intake-tab intake-tab-2"><span>02</span> Riding</span>
+                  <span class="intake-tab intake-tab-3"><span>03</span> Symptoms</span>
+                </div>
+                <div class="intake-track" aria-hidden="true">
+                  <div class="wizard-progress-fill" data-wizard-progress-fill></div>
+                </div>
+              </div>
+            </header>
 
             <div class="wizard-stage">
               <!-- Step 1 -->
               <fieldset class="wizard-step" data-step="1">
-                <legend class="wizard-q" tabindex="-1">When was its last tune-up?</legend>
+                <legend class="wizard-q" tabindex="-1"><span class="intake-num" aria-hidden="true">01.</span> When was its last tune-up?</legend>
                 <div class="chip-grid">
                   <button class="choice-chip" type="button" data-answer="q1" data-value="this-season" data-label="This season">This season</button>
                   <button class="choice-chip" type="button" data-answer="q1" data-value="last-year" data-label="Last year">Last year</button>
@@ -571,7 +586,7 @@
 
               <!-- Step 2 -->
               <fieldset class="wizard-step" data-step="2" hidden>
-                <legend class="wizard-q" tabindex="-1">How do you ride?</legend>
+                <legend class="wizard-q" tabindex="-1"><span class="intake-num" aria-hidden="true">02.</span> How do you ride?</legend>
                 <div class="chip-grid">
                   <button class="choice-chip" type="button" data-answer="q2" data-value="around-block" data-label="Around the block">Around the block</button>
                   <button class="choice-chip" type="button" data-answer="q2" data-value="weekend-trails" data-label="Weekend trails">Weekend trails</button>
@@ -585,7 +600,7 @@
 
               <!-- Step 3 -->
               <fieldset class="wizard-step" data-step="3" hidden>
-                <legend class="wizard-q" tabindex="-1">Anything bugging you?</legend>
+                <legend class="wizard-q" tabindex="-1"><span class="intake-num" aria-hidden="true">03.</span> Anything bugging you?</legend>
                 <div class="chip-grid">
                   <button class="choice-chip" type="button" data-answer="q3" data-value="nothing" data-label="Nothing specific">Nothing</button>
                   <button class="choice-chip" type="button" data-answer="q3" data-value="flat" data-label="Flat or slow leak">Flat or slow leak</button>
@@ -602,15 +617,23 @@
 
               <!-- Result -->
               <div class="wizard-result" data-step="result" hidden aria-live="polite">
-                <div class="result-summary">
-                  <span class="work-tag">Suggested starting point</span>
-                  <p class="result-answers" data-result-answers></p>
-                </div>
+                <div class="rx-slip">
+                  <div class="rx-head">
+                    <span class="rx-symbol" aria-hidden="true">&#8478;</span>
+                    <div class="rx-head-copy">
+                      <span class="rx-kicker">Diagnosis / Rx &middot; Suggested starting point</span>
+                      <p class="result-answers" data-result-answers></p>
+                    </div>
+                  </div>
 
-                <div class="result-offer">
-                  <h3 class="result-title" tabindex="-1" data-result-title>Deluxe Tune-up</h3>
-                  <div class="result-price" data-result-price>$85</div>
-                  <p class="result-reason" data-result-reason></p>
+                  <div class="result-offer">
+                    <div class="result-offer-line">
+                      <h3 class="result-title" tabindex="-1" data-result-title>Deluxe Tune-up</h3>
+                      <span class="rate-leader" aria-hidden="true"></span>
+                      <div class="result-price" data-result-price>$85</div>
+                    </div>
+                    <p class="result-reason" data-result-reason></p>
+                  </div>
                 </div>
 
                 <div class="result-actions">
