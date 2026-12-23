@@ -86,8 +86,8 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-latin.woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" href="images/hero/home-bench.avif" imagesrcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/marino.css?v=workshop-3">
-  <script defer src="js/site.js?v=workshop-1"></script>
+  <link rel="stylesheet" href="css/marino.css?v=workshop-4">
+  <script defer src="js/site.js?v=workshop-2"></script>
 
   <link rel="icon" href="/favicon.svg?v=workshop-4" type="image/svg+xml">
   <link rel="icon" href="/favicon-32x32.png?v=workshop-4" sizes="32x32" type="image/png">
@@ -611,7 +611,7 @@
           </div>
         </div>
 
-        <div class="reviews-grid" data-stagger aria-label="Customer reviews from Google">
+        <div class="reviews-grid" data-reviews-grid data-stagger aria-label="Customer reviews from Google">
           <article class="review-card">
             <p class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <blockquote>&ldquo;Honest, Fast, Experienced, Reasonable. The only name you need to remember when looking for someone to fix your bike problems.&rdquo;</blockquote>
@@ -648,37 +648,37 @@
             <footer class="review-meta"><span>Bp</span><span class="review-src" title="Google review"><svg class="google-g-icon" width="18" height="18" aria-hidden="true"><use href="#icon-google-g"></use></svg><span class="sr-only">Google</span></span></footer>
           </article>
 
-          <article class="review-card" data-review-extra>
+          <article class="review-card">
             <p class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <blockquote>&ldquo;He repaired our 36 year old Schwinn Airdyne when other stores said it couldn&rsquo;t be repaired.&rdquo;</blockquote>
             <footer class="review-meta"><span>MarySue Miles</span><span class="review-src" title="Google review"><svg class="google-g-icon" width="18" height="18" aria-hidden="true"><use href="#icon-google-g"></use></svg><span class="sr-only">Google</span></span></footer>
           </article>
 
-          <article class="review-card" data-review-extra>
+          <article class="review-card">
             <p class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <blockquote>&ldquo;Great communication and SUPER reasonable pricing. Will definitely be back!&rdquo;</blockquote>
             <footer class="review-meta"><span>Austin Hall</span><span class="review-src" title="Google review"><svg class="google-g-icon" width="18" height="18" aria-hidden="true"><use href="#icon-google-g"></use></svg><span class="sr-only">Google</span></span></footer>
           </article>
 
-          <article class="review-card" data-review-extra>
+          <article class="review-card">
             <p class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <blockquote>&ldquo;Thorough, professional, and quick to respond&hellip; I got my scooter back in perfect condition.&rdquo;</blockquote>
             <footer class="review-meta"><span>Kanlaya Burapha</span><span class="review-src" title="Google review"><svg class="google-g-icon" width="18" height="18" aria-hidden="true"><use href="#icon-google-g"></use></svg><span class="sr-only">Google</span></span></footer>
           </article>
 
-          <article class="review-card" data-review-extra>
+          <article class="review-card">
             <p class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <blockquote>&ldquo;He&rsquo;s not some big corporation but an individual that loves what he does.&rdquo;</blockquote>
             <footer class="review-meta"><span>Fowler Dennis</span><span class="review-src" title="Google review"><svg class="google-g-icon" width="18" height="18" aria-hidden="true"><use href="#icon-google-g"></use></svg><span class="sr-only">Google</span></span></footer>
           </article>
 
-          <article class="review-card" data-review-extra>
+          <article class="review-card">
             <p class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <blockquote>&ldquo;I had my bike back right away, and he did a great job for an extremely reasonable price.&rdquo;</blockquote>
             <footer class="review-meta"><span>sondra combs</span><span class="review-src" title="Google review"><svg class="google-g-icon" width="18" height="18" aria-hidden="true"><use href="#icon-google-g"></use></svg><span class="sr-only">Google</span></span></footer>
           </article>
 
-          <article class="review-card" data-review-extra>
+          <article class="review-card">
             <p class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
             <blockquote>&ldquo;I appreciate Mr. Marino&rsquo;s effort &amp; honesty to us, we feel he did everything he could do.&rdquo;</blockquote>
             <footer class="review-meta"><span>Justin Laughlin</span><span class="review-src" title="Google review"><svg class="google-g-icon" width="18" height="18" aria-hidden="true"><use href="#icon-google-g"></use></svg><span class="sr-only">Google</span></span></footer>
@@ -686,7 +686,7 @@
         </div>
 
         <div class="reviews-more-row">
-          <button class="btn btn-outline-deep" type="button" data-reviews-toggle aria-expanded="false" hidden>Read 6 more reviews</button>
+          <button class="btn btn-outline-deep" type="button" data-reviews-toggle aria-expanded="false" hidden>Read more reviews</button>
         </div>
       </div>
     </section>
@@ -1195,9 +1195,10 @@
             <div class="map-frame">
               <iframe
                 title="Marino Bicycle Clinic location in Gretna, Nebraska"
-                src="https://maps.google.com/maps?q=Marino+Bicycle+Clinic&amp;z=13&amp;ie=UTF8&amp;output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3004.6860988044104!2d-96.1788107!3d41.141377999999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8793f153a4bd4b3f%3A0xdc59e2ac494461e7!2sMarino%20Bicycle%20Clinic!5e0!3m2!1sen!2sus!4v1798037928185!5m2!1sen!2sus"
+                allowfullscreen=""
                 loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade">
+                referrerpolicy="strict-origin-when-cross-origin">
               </iframe>
             </div>
           </div>

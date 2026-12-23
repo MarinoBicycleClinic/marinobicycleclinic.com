@@ -463,24 +463,38 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Reviews Grid Toggle (Static Editorial Grid)
+     6. Reviews Grid Toggle (3 Mobile / 4 Desktop)
      ------------------------------------------------------------------------ */
   function initReviewExpansion() {
-    var extras = Array.prototype.slice.call(document.querySelectorAll('[data-review-extra]'));
+    var grid = document.querySelector('[data-reviews-grid]');
     var toggleBtn = document.querySelector('[data-reviews-toggle]');
-    if (!extras.length || !toggleBtn) return;
+    if (!grid || !toggleBtn) return;
 
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.review-card'));
+    if (!cards.length) return;
+
+    var desktopMQ = window.matchMedia('(min-width: 760px)');
     var expanded = false;
+
     function sync() {
-      for (var i = 0; i < extras.length; i += 1) {
-        extras[i].hidden = !expanded;
+      var initialCount = desktopMQ.matches ? 4 : 3;
+      var hiddenCount = Math.max(0, cards.length - initialCount);
+
+      for (var i = 0; i < cards.length; i += 1) {
+        cards[i].hidden = !expanded && i >= initialCount;
       }
+
+      toggleBtn.hidden = hiddenCount === 0;
       toggleBtn.setAttribute('aria-expanded', String(expanded));
-      toggleBtn.textContent = expanded ? 'Show fewer reviews' : 'Read ' + extras.length + ' more reviews';
+      toggleBtn.textContent = expanded
+        ? 'Show fewer reviews'
+        : 'Read ' + hiddenCount + ' more reviews';
     }
 
-    toggleBtn.hidden = false;
     sync();
+    if (typeof desktopMQ.addEventListener === 'function') {
+      desktopMQ.addEventListener('change', sync);
+    }
     toggleBtn.addEventListener('click', function () {
       expanded = !expanded;
       sync();
