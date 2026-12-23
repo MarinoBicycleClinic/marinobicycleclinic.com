@@ -3,7 +3,6 @@
 
   document.documentElement.classList.add('js');
 
-  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var PHONE_SMS = 'sms:+14026775957';
 
   /* ------------------------------------------------------------------------
@@ -214,7 +213,7 @@
 
       var pct = step === 'result' ? 100 : (step / 3) * 100;
       var valNow = step === 'result' ? 3 : step;
-      if (progressFill) progressFill.style.width = pct + '%';
+      if (progressFill) progressFill.style.transform = 'scaleX(' + (pct / 100) + ')';
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(valNow));
       if (stepLabel) {
         stepLabel.textContent = step === 'result' ? 'Recommendation' : 'Step ' + step + ' of 3';
@@ -741,39 +740,6 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     11. Subtle Scroll Reveals (Respects Reduced Motion & No-JS)
-     ------------------------------------------------------------------------ */
-  function initScrollReveals() {
-    if (reducedMotion.matches || typeof IntersectionObserver !== 'function') return;
-    var targets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal], [data-stagger]'));
-    if (!targets.length) return;
-
-    document.documentElement.classList.add('reveal-ready');
-
-    function reveal(el) {
-      el.classList.add('is-visible');
-      observer.unobserve(el);
-    }
-
-    var observer = new IntersectionObserver(
-      function (entries) {
-        for (var i = 0; i < entries.length; i += 1) {
-          if (entries[i].isIntersecting) reveal(entries[i].target);
-        }
-      },
-      { rootMargin: '0px 0px -4% 0px', threshold: 0.02 }
-    );
-
-    for (var i = 0; i < targets.length; i += 1) {
-      if (targets[i].getBoundingClientRect().top < window.innerHeight * 0.96) {
-        targets[i].classList.add('is-visible');
-      } else {
-        observer.observe(targets[i]);
-      }
-    }
-  }
-
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initNavigation();
@@ -785,6 +751,5 @@
     initLiveReviewMetrics();
     initShopStatus();
     initMobileFab();
-    initScrollReveals();
   });
 }());
