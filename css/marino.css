@@ -1325,16 +1325,6 @@ html:not(.js) .nav-mobile-footer {
   }
 }
 
-.rate-sheet-kicker {
-  display: block;
-  margin: 0 0 8px;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--accent-text);
-}
-
 .rate-sheet-title {
   font-weight: 700;
   letter-spacing: 0.01em;
