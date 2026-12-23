@@ -92,7 +92,7 @@
   <link rel="preload" as="image" type="image/avif" href="images/hero/home-bench.avif" imagesrcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" imagesizes="100vw" fetchpriority="high">
 
   <link rel="stylesheet" href="css/marino.css?v=clinic-3">
-  <script defer src="js/site.js?v=clinic-2"></script>
+  <script defer src="js/site.js?v=clinic-3"></script>
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onMarinoTurnstileLoad&render=explicit" async defer></script>
 
   <link rel="icon" href="/favicon.svg?v=clinic-1" type="image/svg+xml">
@@ -1180,7 +1180,7 @@
                 </div>
                 <span class="tag-claim-no" aria-hidden="true">No. 0142</span>
               </div>
-              <p class="form-sub">Share a few details about what you&rsquo;re riding and when works best to swing by</p>
+              <p class="form-sub" data-form-intro>Share a few details about what you&rsquo;re riding and when works best to swing by</p>
 
               <form action="/api/contact" method="POST" data-contact-form>
                 <div class="form-grid">
@@ -1256,6 +1256,19 @@
                   </p>
                 </div>
               </form>
+
+              <div class="form-success" role="status" aria-live="polite" tabindex="-1" data-form-success hidden>
+                <div class="form-success-box">
+                  <svg class="form-success-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5"></path>
+                  </svg>
+                  <p class="form-success-msg" data-form-success-msg>Got it &mdash; I received your request and will get back to you to set a drop-off time.</p>
+                </div>
+                <p class="form-reassure">
+                  Need a quicker answer? <a href="sms:+14026775957">Text me</a> or call <a href="tel:+14026775957">(402) 677-5957</a>.
+                </p>
+                <button class="btn-link form-reset-btn" type="button" data-form-another>Send another request</button>
+              </div>
             </div>
 
             <aside class="repair-tag-stub" aria-hidden="true">

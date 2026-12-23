@@ -3088,6 +3088,60 @@ html:not(.js) .wizard-stage {
   color: var(--manila-ink);
 }
 
+.form-success {
+  display: grid;
+  gap: 16px;
+  padding-top: 8px;
+  animation: fadeUp var(--dur-med) var(--ease);
+}
+
+.form-success[hidden],
+.form-sub[hidden],
+[data-contact-form][hidden] {
+  display: none;
+}
+
+.form-success:focus {
+  outline: none;
+}
+
+.form-success-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: 2px;
+  background: rgba(29, 71, 48, 0.12);
+  border: 1.5px solid var(--manila-green);
+  border-left: 4px solid var(--manila-green);
+  color: var(--manila-ink);
+}
+
+.form-success-icon {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  flex: none;
+  color: var(--manila-green);
+}
+
+.form-success-msg {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--manila-ink);
+}
+
+.form-reset-btn {
+  justify-self: start;
+  color: var(--manila-muted);
+}
+
+.form-reset-btn:hover {
+  color: var(--manila-ink);
+}
+
 .form-reassure {
   margin: 0;
   font-size: 0.875rem;
@@ -3101,6 +3155,10 @@ html:not(.js) .wizard-stage {
 
 .form-reassure a:hover {
   color: var(--manila-ink);
+}
+
+.form-reassure a[href^="tel:"] {
+  white-space: nowrap;
 }
 
 /* Perforated Tear-Off Claim Stub */
@@ -3502,7 +3560,8 @@ a.contact-v:hover {
   }
   .hero-content,
   .wizard-step,
-  .wizard-result {
+  .wizard-result,
+  .form-success {
     animation: none !important;
   }
   *, *::before, *::after {
