@@ -24,19 +24,11 @@
 }
 
 @font-face {
-  font-family: "IBM Plex Mono";
+  font-family: "Space Grotesk";
   font-style: normal;
-  font-weight: 500;
+  font-weight: 500 700;
   font-display: swap;
-  src: url("../fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url("../fonts/ibm-plex-mono-600-latin.woff2") format("woff2");
+  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
 }
 
 /* --------------------------------------------------------------------------
@@ -80,7 +72,7 @@
   /* Typography */
   --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-label: "Space Grotesk", "Source Sans 3", system-ui, sans-serif;
 
   /* Geometry, Depth & Motion */
   --max-w: 1120px;
@@ -231,7 +223,6 @@ a:hover {
 .site-header :focus-visible,
 .site-footer :focus-visible,
 .pkg-featured :focus-visible,
-.mobile-dock :focus-visible,
 .lightbox :focus-visible {
   outline-color: var(--accent);
 }
@@ -346,7 +337,7 @@ a:hover {
 .work-tag {
   display: inline-block;
   margin: 0 0 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.74rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -360,7 +351,7 @@ a:hover {
 }
 
 .mono-num {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -758,14 +749,14 @@ a:hover {
 
 .nav-mobile-hours {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.78rem;
   color: var(--ink-on-deep-muted);
 }
 
 .theme-toggle-drawer {
   padding-inline: 12px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.76rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -921,7 +912,7 @@ html:not(.js) .nav-mobile-footer {
   border: 1px solid var(--border-on-deep);
   background: rgba(11, 30, 23, 0.65);
   color: var(--ink-on-deep);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.03em;
@@ -1053,7 +1044,7 @@ html:not(.js) .nav-mobile-footer {
 }
 
 .strip-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1101,7 +1092,7 @@ html:not(.js) .nav-mobile-footer {
   border: 0;
   background: none;
   color: var(--ink-muted);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -1237,7 +1228,7 @@ html:not(.js) .nav-mobile-footer {
 
 .result-answers {
   margin: 0 0 18px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.78rem;
   color: var(--ink-muted);
 }
@@ -1278,7 +1269,7 @@ html:not(.js) .nav-mobile-footer {
 
 .result-price {
   grid-area: price;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-variant-numeric: tabular-nums;
   font-size: clamp(1.25rem, 2.4vw, 1.7rem);
   font-weight: 600;
@@ -1379,7 +1370,7 @@ html:not(.js) .wizard-stage {
 
 .pkg-tag {
   margin: 0 0 6px;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -1407,7 +1398,7 @@ html:not(.js) .wizard-stage {
 }
 
 .pkg-price {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-variant-numeric: tabular-nums;
   font-size: 1.75rem;
   font-weight: 600;
@@ -1514,7 +1505,7 @@ html:not(.js) .wizard-stage {
 
 .price-disclosure > summary::after {
   content: "+";
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 1.4rem;
   font-weight: 500;
   color: var(--accent-text);
@@ -1562,7 +1553,7 @@ html:not(.js) .wizard-stage {
 }
 
 .price-search-hint {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.74rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -1622,7 +1613,7 @@ html:not(.js) .wizard-stage {
 
 .price-group summary::after {
   content: "+";
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 1.15rem;
   color: var(--accent-text);
   transition: transform var(--dur-fast) var(--ease);
@@ -1682,7 +1673,7 @@ html:not(.js) .wizard-stage {
 
 .rate-val {
   flex: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-variant-numeric: tabular-nums;
   font-size: 0.92rem;
   font-weight: 600;
@@ -1789,7 +1780,7 @@ html:not(.js) .wizard-stage {
   backdrop-filter: blur(6px);
   border: 1px solid rgba(247, 244, 236, 0.22);
   color: var(--ink-on-deep);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1911,7 +1902,7 @@ html:not(.js) .wizard-stage {
 }
 
 .badge-score {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-variant-numeric: tabular-nums;
 }
 
@@ -1921,25 +1912,54 @@ html:not(.js) .wizard-stage {
 }
 
 .review-badge-award {
-  padding-left: 8px;
+  padding: 10px 16px 10px 12px;
+  gap: 12px;
+  border-radius: var(--radius-card);
+  background: #1e3b2b;
+  border: 1px solid rgba(130, 217, 165, 0.22);
+  color: #F7F4EC;
 }
 
-.award-thumb {
+.review-badge-award:hover {
+  border-color: var(--accent);
+  color: #F7F4EC;
+}
+
+.award-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 33px;
-  border-radius: 5px;
-  background: #ffffff;
-  overflow: hidden;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(130, 217, 165, 0.14);
+  color: var(--accent);
   flex: none;
 }
 
-.award-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.award-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.award-text {
+  display: grid;
+  gap: 2px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+.award-text strong {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #F7F4EC;
+}
+
+.award-text span {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #C6D5CD;
 }
 
 .review-marquee {
@@ -2007,11 +2027,15 @@ html:not(.js) .wizard-stage {
 }
 
 .review-src {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+}
+
+.google-g-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
 }
 
 @media (min-width: 768px) {
@@ -2075,7 +2099,7 @@ html:not(.js) .wizard-stage {
   background: rgba(11, 30, 23, 0.85);
   border: 1px solid rgba(247, 244, 236, 0.22);
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2194,7 +2218,7 @@ html:not(.js) .wizard-stage {
 .faq-item summary::after {
   content: "+";
   flex: none;
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 1.3rem;
   font-weight: 500;
   color: var(--accent-text);
@@ -2261,7 +2285,7 @@ html:not(.js) .wizard-stage {
 }
 
 .contact-k {
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2310,20 +2334,22 @@ a.contact-v:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(247, 244, 236, 0.24);
-  background: rgba(247, 244, 236, 0.06);
-  color: var(--ink-on-deep);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #63d18d;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.mini-pill svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
 }
 
 .mini-pill[hidden] {
@@ -2331,80 +2357,34 @@ a.contact-v:hover {
 }
 
 .mini-pill:hover {
-  background: rgba(130, 217, 165, 0.16);
-  border-color: var(--accent);
-  color: var(--accent);
+  background: rgba(130, 217, 165, 0.14);
+  color: var(--accent-hover);
 }
 
-/* Click-to-load Map Facade */
-.map-facade {
+/* Always-Interactive Google Map */
+.map-frame {
   position: relative;
-  min-height: 230px;
   border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid var(--border-on-deep);
   background: var(--deep-2);
 }
 
-.map-preview {
-  position: relative;
-  min-height: 230px;
-  display: flex;
-  align-items: flex-end;
-}
-
-.map-grid-art {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.map-overlay {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: 28px 18px 18px;
-  background: linear-gradient(180deg, rgba(11, 30, 23, 0) 0%, rgba(11, 30, 23, 0.88) 42%, rgba(11, 30, 23, 0.96) 100%);
-}
-
-.map-overlay-label {
-  margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-on-deep);
-}
-
-.map-overlay-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 18px;
-}
-
-.map-ext-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--accent);
-  font-size: 0.92rem;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.map-ext-link:hover {
-  color: var(--ink-on-deep);
-  text-decoration: underline;
-}
-
-.map-facade iframe {
+.map-frame iframe {
   display: block;
   width: 100%;
-  height: 290px;
+  height: 350px;
   border: 0;
+}
+
+:root[data-theme="dark"] .map-frame iframe {
+  filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(92%) saturate(85%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .map-frame iframe {
+    filter: invert(92%) hue-rotate(180deg) brightness(95%) contrast(92%) saturate(85%);
+  }
 }
 
 /* Light Contact Form Card */
@@ -2484,6 +2464,19 @@ a.contact-v:hover {
   background: var(--surface);
 }
 
+.hp-field {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  pointer-events: none;
+}
+
 .form-submit {
   width: 100%;
   min-height: 50px;
@@ -2536,12 +2529,6 @@ a.contact-v:hover {
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
 
-@media (max-width: 759px) {
-  .site-footer {
-    padding-bottom: calc(88px + env(safe-area-inset-bottom));
-  }
-}
-
 .footer-top {
   display: flex;
   flex-wrap: wrap;
@@ -2569,20 +2556,12 @@ a.contact-v:hover {
   font-weight: 700;
 }
 
-.footer-signoff {
-  margin: 10px 0 0;
-  font-family: var(--font-display);
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--accent);
-}
-
 .footer-links {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 8px;
+  gap: 4px;
 }
 
 .footer-links li {
@@ -2595,14 +2574,30 @@ a.contact-v:hover {
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  gap: 11px;
   min-height: 44px;
   color: var(--ink-on-deep);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-decoration: none;
+}
+
+.footer-links svg {
+  width: 19px;
+  height: 19px;
+  color: #63d18d;
+  flex: none;
+  transition: color var(--dur-fast) var(--ease);
 }
 
 .footer-links a:hover {
   color: var(--accent);
+}
+
+.footer-links a:hover svg {
+  color: var(--accent-hover);
 }
 
 .footer-bottom {
@@ -2622,7 +2617,7 @@ a.contact-v:hover {
   align-items: center;
   min-height: 44px;
   color: var(--ink-on-deep);
-  font-family: var(--font-mono);
+  font-family: var(--font-label);
   font-size: 0.78rem;
   font-weight: 600;
   text-decoration: none;
@@ -2633,37 +2628,31 @@ a.contact-v:hover {
 }
 
 /* --------------------------------------------------------------------------
-   Mobile-Only Sticky Bottom Bar
+   Mobile-Only Floating "Book now" Button
    -------------------------------------------------------------------------- */
-.mobile-dock {
+.mobile-book-fab {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
   z-index: 150;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 10px 16px max(10px, env(safe-area-inset-bottom));
-  background: rgba(11, 30, 23, 0.94);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid var(--border-on-deep);
-  transition: transform var(--dur-med) var(--ease), opacity var(--dur-med) var(--ease);
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  box-shadow: 0 10px 28px rgba(6, 15, 11, 0.42);
+  transition:
+    transform var(--dur-med) var(--ease),
+    opacity var(--dur-med) var(--ease),
+    background-color var(--dur-fast) var(--ease);
 }
 
-.mobile-dock.is-hidden {
-  transform: translateY(115%);
+.mobile-book-fab.is-hidden {
+  transform: translateY(120%);
   opacity: 0;
   pointer-events: none;
 }
 
-.mobile-dock .btn {
-  min-height: 46px;
-}
-
 @media (min-width: 760px) {
-  .mobile-dock {
+  .mobile-book-fab {
     display: none;
   }
 }

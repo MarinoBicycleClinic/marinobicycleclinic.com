@@ -499,31 +499,11 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Click-to-Load Google Map
-     ------------------------------------------------------------------------ */
-  function initClickToLoadMap() {
-    var facade = document.querySelector('[data-map-facade]');
-    if (!facade) return;
-    var btn = facade.querySelector('[data-load-map]');
-    if (!btn) return;
-
-    btn.addEventListener('click', function () {
-      var iframe = document.createElement('iframe');
-      iframe.title = 'Marino Bicycle Clinic location in Gretna, Nebraska';
-      iframe.src = 'https://maps.google.com/maps?q=marino%20bicycle%20clinic&t=&z=15&ie=UTF8&iwloc=&output=embed';
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'no-referrer-when-downgrade';
-      facade.innerHTML = '';
-      facade.appendChild(iframe);
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     8. Formspree Fetch Submission (Inline Success / Error, No Reload)
+     7. Native Cloudflare Worker Contact Form (Inline Success / Error)
      ------------------------------------------------------------------------ */
   function initContactForm() {
     var form = document.querySelector('[data-contact-form]');
-    if (!form || typeof window.fetch !== 'function') return;
+    if (!form) return;
 
     var submitBtn = form.querySelector('[data-form-submit]');
     var statusEl = form.querySelector('[data-form-status]');
@@ -535,6 +515,16 @@
       statusEl.hidden = false;
     }
 
+    try {
+      if (new URLSearchParams(window.location.search).get('sent') === '1') {
+        showStatus('success', 'Got it — I received your request and will get back to you to set a drop-off time.');
+      }
+    } catch (e) {
+      // Ignore query parsing errors in restricted environments.
+    }
+
+    if (typeof window.fetch !== 'function') return;
+
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
@@ -545,21 +535,33 @@
       }
       if (statusEl) statusEl.hidden = true;
 
+      var formData = new FormData(form);
+      var body = {};
+      formData.forEach(function (value, key) {
+        body[key] = value;
+      });
+
       fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        body: JSON.stringify(body),
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        }
       })
         .then(function (response) {
-          if (response.ok) {
-            form.reset();
-            showStatus('success', 'Got it — I received your request and will get back to you to set a drop-off time.');
-          } else {
-            showStatus('error', 'Something went wrong sending the form. Please text or call (402) 677-5957 instead.');
-          }
+          return response.json().catch(function () { return {}; }).then(function (data) {
+            if (response.ok && data.ok !== false) {
+              form.reset();
+              showStatus('success', 'Got it — I received your request and will get back to you to set a drop-off time.');
+            } else {
+              var msg = (data && data.error) || 'Something went wrong sending the form. Please text or call (402) 677-5957 instead.';
+              showStatus('error', msg);
+            }
+          });
         })
         .catch(function () {
-          showStatus('error', 'Could not reach the form service right now. Please text or call (402) 677-5957 instead.');
+          showStatus('error', 'Could not reach the shop form right now. Please text or call (402) 677-5957 instead.');
         })
         .finally(function () {
           if (submitBtn) {
@@ -640,29 +642,35 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. Mobile Sticky Bottom Bar (Hides over Contact & Overlays)
+     9. Mobile Floating "Book now" Button (Hides on Form & Overlays)
      ------------------------------------------------------------------------ */
-  function initMobileDock() {
-    var dock = document.querySelector('[data-mobile-dock]');
+  function initMobileFab() {
+    var fab = document.querySelector('[data-mobile-fab]');
+    var formCard = document.getElementById('contact-form-card');
     var contact = document.getElementById('contact');
-    if (!dock || !contact) return;
+    if (!fab || (!formCard && !contact)) return;
 
+    var formVisible = false;
     var contactVisible = false;
     var overlayOpen = false;
 
     function sync() {
-      dock.classList.toggle('is-hidden', contactVisible || overlayOpen);
+      fab.classList.toggle('is-hidden', formVisible || contactVisible || overlayOpen);
     }
 
     if (typeof IntersectionObserver === 'function') {
       var observer = new IntersectionObserver(
         function (entries) {
-          contactVisible = entries[0].isIntersecting;
+          for (var i = 0; i < entries.length; i += 1) {
+            if (entries[i].target === formCard) formVisible = entries[i].isIntersecting;
+            if (entries[i].target === contact) contactVisible = entries[i].isIntersecting;
+          }
           sync();
         },
         { threshold: 0.08 }
       );
-      observer.observe(contact);
+      if (formCard) observer.observe(formCard);
+      if (contact) observer.observe(contact);
     }
 
     document.addEventListener('marino:overlay', function (event) {
@@ -672,7 +680,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. Subtle Scroll Reveals (Respects Reduced Motion & No-JS)
+     10. Subtle Scroll Reveals (Respects Reduced Motion & No-JS)
      ------------------------------------------------------------------------ */
   function initScrollReveals() {
     if (reducedMotion.matches || typeof IntersectionObserver !== 'function') return;
@@ -711,10 +719,9 @@
     initPriceList();
     initShowcaseGallery();
     initReviewMarquee();
-    initClickToLoadMap();
     initContactForm();
     initShopStatus();
-    initMobileDock();
+    initMobileFab();
     initScrollReveals();
   });
 }());
