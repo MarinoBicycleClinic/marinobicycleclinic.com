@@ -1,17 +1,20 @@
-# Site refresh
+# Site architecture & performance
 
-The five public pages remain static HTML with the existing Bootstrap layout and icon styles. `css/refresh.css` provides the conservative visual updates and displays the single-image heroes without Flexslider. Navigation stays visible on phones and works without JavaScript.
+Marino Bicycle Clinic is a static single-page website (`index.html`) hosted directly from the repository root. The previous multi-page public files (`services.html`, `photos.html`, `reviews.html`, `contact.html`) were consolidated into smooth section anchors and expandable native `<details>` disclosures on `index.html`. Legacy vendor files, `CNAME`, `LICENSE`, `README.txt`, and archived pages under `hidden/` remain untouched.
 
-Home, services, contact, and photos load no local JavaScript (previously approximately 200 KB per page). The reviews page retains jQuery because the legacy Google reviews embed could depend on it. Existing review embeds and Cloudflare analytics are preserved. Vendor files and the original theme remain available for the archived pages under `hidden/`.
+## Styles & Scripts
+
+- `css/marino.css`: Single custom stylesheet with light/dark theme variables (`prefers-color-scheme` + `localStorage["marino-theme"]`), unified light-green action color, distinct color treatments for the three tune-up tiers (Basic, Deluxe, Complete Overhaul), responsive side-by-side layout, and a compact dark footer.
+- `js/theme.js`: Loaded synchronously in `<head>` to prevent theme flash and sync the theme toggle.
+- `js/site.js` (`defer`): Enhances the scroll-aware frosted header, mobile menu drawer, visual Repair Finder SVG draw-in hotspots, expandable individual-repair search/filtering, native `<dialog>` lightbox across all 14 shop photos, same-page contact-form topic pre-fill, auto-opening `<details>` jump links, desktop-only review marquee (mobile swipe-and-snap), and `IntersectionObserver` scroll reveals (scoped under `html.reveal-ready` so content stays visible with JS off or reduced motion enabled).
 
 ## Images
 
-Original images are retained. Public heroes use adjacent WebP copies, with a maximum dimension of 1600 pixels. Gallery display copies live in `images/gallery/display/`, have a maximum dimension of 1200 pixels, and total approximately 2.3 MB instead of 36.3 MB for the 13 originals used by the page. Below-fold gallery images and the contact map load lazily; gallery dimensions reserve space before loading.
-
-When replacing a photo, update its display copy as well. Preserve orientation, resize proportionally, and encode WebP at approximately quality 82 (heroes use 85, services uses 80). Update the HTML width and height when the image's aspect ratio changes. The full-resolution originals remain available at their existing URLs.
+Original full-resolution images are retained.
+- Hero banner: `images/hero/home-bench.webp` (1484×1118, 121 KB — Specialized Dolce on the Gretna repair stand), loaded with `fetchpriority="high"`.
+- Workshop gallery: optimized WebP display copies in `images/gallery/display/` (`1.webp` through `14.webp`), with 4 featured lazily in the strip and the remaining 10 inside the expandable `"More workshop photos"` disclosure.
+- Brand mark: repository vintage high-wheel bicycle artwork (`images/bicycle.png`, `width="900" height="756"`).
 
 ## Verification
 
-Locally checked all five pages in Chrome at 1440, 390, and 320 pixels, with JavaScript enabled and disabled. Navigation and hero text remain visible, local assets load, and there is no horizontal document overflow. Desktop and phone screenshots were inspected. Form endpoints and fields, existing navigation links, and service prices were compared with the starting pages. No contact-form submission was sent.
-
-Remote fonts, reviews, maps, and analytics were excluded from the local layout checks; live third-party rendering is not verified. These checks establish local behavior and asset reductions, rather than a measured production load-time or Lighthouse score.
+Verified locally in headless Chrome at 320px, 390px, 768px, and 1440px in light and dark themes, with JavaScript enabled and disabled, with reduced motion emulated, and with third-party hosts blocked. Checks confirmed zero horizontal overflow, zero broken local images, zero dead multi-page links, zero console errors, zero layout shift (`CLS = 0`), WCAG AA+ contrast across all three tier cards and footer links, 100% price parity with the original `services.html`, and preserved Formspree config, Google Maps embed, `cf-2fa-verify`, Taggbox schema, and Cloudflare Web Analytics beacon.
