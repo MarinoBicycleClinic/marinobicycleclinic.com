@@ -623,7 +623,6 @@ a:hover {
 }
 
 .theme-toggle,
-.header-phone-mobile,
 .menu-toggle {
   display: inline-flex;
   align-items: center;
@@ -642,7 +641,6 @@ a:hover {
 }
 
 .theme-toggle:hover,
-.header-phone-mobile:hover,
 .menu-toggle:hover {
   background: var(--surface);
   border-color: var(--accent-text);
@@ -650,7 +648,6 @@ a:hover {
 }
 
 .theme-toggle svg,
-.header-phone-mobile svg,
 .menu-toggle svg {
   width: 20px;
   height: 20px;
@@ -717,7 +714,6 @@ a:hover {
   .header-actions {
     gap: 5px;
   }
-  .header-phone-mobile,
   .menu-toggle {
     min-width: 44px;
     min-height: 44px;
@@ -817,7 +813,6 @@ a:hover {
 
 /* Desktop header */
 @media (min-width: 960px) {
-  .header-phone-mobile,
   .menu-toggle,
   .nav-mobile-footer {
     display: none !important;
@@ -2479,15 +2474,9 @@ html:not(.js) .wizard-stage {
 }
 
 .contact-cta-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
-}
-
-@media (min-width: 480px) {
-  .contact-cta-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .contact-details {
