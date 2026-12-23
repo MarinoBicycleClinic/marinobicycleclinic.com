@@ -2610,42 +2610,121 @@ html:not(.js) .wizard-stage {
   color: var(--ink-muted);
 }
 
-/* Contact Grid — Form LEFT, Direct Contact + Map RIGHT */
+/* Contact Grid — Manila Repair Tag LEFT, Shop Counter Card + Map RIGHT */
 .contact-grid {
-  margin-top: clamp(32px, 5vw, 56px);
-  padding-top: clamp(32px, 5vw, 48px);
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: clamp(44px, 6vw, 64px);
   border-top: 1px solid var(--border);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 48px);
+  gap: clamp(32px, 5vw, 48px);
   align-items: start;
 }
 
 @media (min-width: 960px) {
   .contact-grid {
-    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.68fr);
+    gap: clamp(32px, 4vw, 44px);
   }
 }
 
-.form-card {
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  padding: clamp(24px, 3.5vw, 32px);
-  box-shadow: var(--shadow-sm);
+.form-card.repair-tag {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 20px;
+  background: var(--manila);
+  color: var(--manila-ink);
+  border: 1.5px solid var(--manila-border);
+  border-radius: 6px;
+  box-shadow: var(--shadow-lg);
+  transform: none;
+}
+
+@media (min-width: 960px) {
+  .form-card.repair-tag {
+    grid-template-columns: minmax(0, 1fr) 156px;
+    transform: rotate(-0.6deg);
+    transform-origin: 48px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .form-card.repair-tag {
+    transform: none !important;
+  }
+}
+
+.tag-hanger {
+  position: absolute;
+  top: -31px;
+  left: 20px;
+  width: 88px;
+  height: 64px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@media (min-width: 960px) {
+  .tag-hanger {
+    left: 28px;
+  }
+}
+
+.repair-tag-body {
+  padding: 44px clamp(20px, 3.5vw, 32px) clamp(24px, 3.5vw, 32px);
+  min-width: 0;
+}
+
+.tag-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid var(--manila-border);
+}
+
+.tag-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--manila-muted);
 }
 
 .form-card h3 {
-  font-size: 1.5rem;
-  margin-bottom: 8px;
-  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.15rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin: 0;
+  color: var(--manila-ink);
+}
+
+.tag-claim-no {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  color: var(--accent-text);
+  padding: 4px 10px;
+  border: 1.5px solid var(--accent-text);
+  border-radius: 2px;
+  white-space: nowrap;
 }
 
 .form-sub {
-  margin: 0 0 24px;
+  margin: 0 0 22px;
   font-size: 0.9375rem;
-  color: var(--ink-secondary);
+  color: var(--manila-muted);
 }
 
 .form-grid {
@@ -2668,13 +2747,16 @@ html:not(.js) .wizard-stage {
 .form-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .form-field label {
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--manila-muted);
 }
 
 .form-field input,
@@ -2682,11 +2764,12 @@ html:not(.js) .wizard-stage {
 .form-field textarea {
   width: 100%;
   min-height: 44px;
-  padding: 12px;
-  border-radius: var(--radius-ctrl);
-  border: 1px solid var(--border-strong);
-  background: var(--paper);
-  color: var(--ink);
+  padding: 10px 12px;
+  border-radius: 2px 2px 0 0;
+  border: 1px solid rgba(89, 76, 57, 0.28);
+  border-bottom: 2px solid var(--manila-ink);
+  background: var(--manila-input-bg);
+  color: var(--manila-ink);
   font-family: var(--font-body);
   font-size: 0.9375rem;
   line-height: 1.45;
@@ -2694,19 +2777,22 @@ html:not(.js) .wizard-stage {
 }
 
 .form-field textarea {
-  min-height: 112px;
+  min-height: 104px;
   resize: vertical;
 }
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: var(--ink-muted);
+  color: var(--manila-muted);
+  opacity: 0.85;
 }
 
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-  border-color: var(--accent-text);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+  border-bottom-color: var(--accent-text);
   background: var(--surface);
 }
 
@@ -2737,7 +2823,7 @@ html:not(.js) .wizard-stage {
 
 .form-status {
   padding: 12px 16px;
-  border-radius: var(--radius-ctrl);
+  border-radius: 2px;
   font-size: 0.9375rem;
   font-weight: 500;
 }
@@ -2747,34 +2833,194 @@ html:not(.js) .wizard-stage {
 }
 
 .form-status.is-success {
-  background: rgba(45, 122, 82, 0.12);
-  border: 1px solid var(--positive);
-  color: var(--ink);
+  background: var(--mat-green-soft);
+  border: 2px solid var(--mat-green);
+  color: var(--manila-ink);
 }
 
 .form-status.is-error {
-  background: rgba(184, 66, 59, 0.12);
-  border: 1px solid var(--negative);
-  color: var(--ink);
+  background: rgba(166, 38, 30, 0.12);
+  border: 2px solid var(--accent);
+  color: var(--manila-ink);
 }
 
 .form-reassure {
   margin: 0;
   font-size: 0.875rem;
-  color: var(--ink-muted);
+  color: var(--manila-muted);
 }
 
-/* Right Contact Panel + Map */
-.contact-panel {
-  padding: 4px 0 0;
+.form-reassure a {
+  color: var(--accent-text);
+  font-weight: 600;
+}
+
+/* Perforated Tear-Off Claim Stub */
+.repair-tag-stub {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 20px clamp(20px, 3.5vw, 32px);
+  background: var(--manila-stub);
+  border-top: 2px dashed var(--manila-border);
+  border-radius: 0 0 5px 5px;
+  color: var(--manila-muted);
+}
+
+/* Semicircular die-cut tear notches (left & right on mobile) */
+.repair-tag-stub::before,
+.repair-tag-stub::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1.5px solid var(--manila-border);
+  pointer-events: none;
+}
+
+.repair-tag-stub::before {
+  left: -10px;
+}
+
+.repair-tag-stub::after {
+  right: -10px;
+}
+
+.stub-top {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 2px;
+}
+
+.stub-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--manila-muted);
+}
+
+.stub-claim-no {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent-text);
+}
+
+.stub-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--manila-ink);
+}
+
+.stub-shop {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.stub-phone {
+  font-variant-numeric: tabular-nums;
+}
+
+.stub-note {
+  margin: 0;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--manila-muted);
+}
+
+@media (min-width: 960px) {
+  .repair-tag-stub {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: space-between;
+    padding: 44px 18px 28px;
+    border-top: 0;
+    border-left: 2px dashed var(--manila-border);
+    border-radius: 0 5px 5px 0;
+    text-align: center;
+  }
+
+  /* Move notches to top & bottom of vertical perforation */
+  .repair-tag-stub::before,
+  .repair-tag-stub::after {
+    left: -10px;
+    right: auto;
+  }
+
+  .repair-tag-stub::before {
+    top: -10px;
+  }
+
+  .repair-tag-stub::after {
+    top: auto;
+    bottom: -10px;
+  }
+
+  .stub-top {
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--manila-border);
+  }
+
+  .stub-info {
+    flex-direction: column;
+    gap: 6px;
+    padding-block: 16px;
+  }
+
+  .stub-note {
+    padding-top: 16px;
+    border-top: 1px solid var(--manila-border);
+  }
+}
+
+/* Right Shop Counter Card + Map */
+.contact-panel.counter-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-top: 5px solid var(--accent);
+  border-radius: 3px;
+  padding: clamp(20px, 3vw, 24px);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.counter-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
 }
 
 .contact-panel h3 {
-  font-size: 1.5rem;
-  margin-bottom: 4px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
   color: var(--ink);
 }
 
@@ -2794,7 +3040,7 @@ html:not(.js) .wizard-stage {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-strong);
 }
 
 .contact-details li {
@@ -2803,16 +3049,17 @@ html:not(.js) .wizard-stage {
   justify-content: space-between;
   align-items: baseline;
   gap: 4px 12px;
-  padding: 12px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--border);
   font-size: 0.9375rem;
 }
 
 .contact-k {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
@@ -2828,17 +3075,16 @@ a.contact-v:hover {
 
 .map-frame {
   position: relative;
-  border-radius: var(--radius-card);
+  border-radius: 2px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1.5px solid var(--border-strong);
   background: var(--surface-alt);
-  box-shadow: var(--shadow-sm);
 }
 
 .map-frame iframe {
   display: block;
   width: 100%;
-  height: 360px;
+  height: 300px;
   border: 0;
 }
 

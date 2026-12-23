@@ -1184,84 +1184,120 @@
         </div>
 
         <div id="contact" class="contact-grid">
-          <!-- Request Form on LEFT -->
-          <div id="contact-form-card" class="form-card">
-            <h3>Request a drop-off</h3>
-            <p class="form-sub">Share a few details about what you&rsquo;re riding and when works best to swing by</p>
+          <!-- Manila Repair Tag Form on LEFT -->
+          <div id="contact-form-card" class="form-card repair-tag">
+            <div class="tag-hanger" aria-hidden="true">
+              <svg viewBox="0 0 88 64" width="88" height="64" focusable="false">
+                <!-- Short looped twine string rising above the tag edge -->
+                <path d="M 42,42 C 26,28 24,8 44,5 C 64,2 62,26 46,42" fill="none" stroke="var(--string-color)" stroke-width="2.6" stroke-linecap="round"></path>
+                <path d="M 42,42 C 26,28 24,8 44,5 C 64,2 62,26 46,42" fill="none" stroke="rgba(255,250,235,0.28)" stroke-width="0.9" stroke-dasharray="3 3" stroke-linecap="round"></path>
+                <!-- Fiber reinforcement washer -->
+                <circle cx="44" cy="46" r="14" fill="var(--grommet-ring)" stroke="rgba(28,20,12,0.22)" stroke-width="1"></circle>
+                <circle cx="44" cy="46" r="11" fill="none" stroke="rgba(255,244,225,0.22)" stroke-width="0.8"></circle>
+                <!-- Punched grommet hole showing page background -->
+                <circle cx="44" cy="46" r="6.5" fill="var(--paper)" stroke="rgba(28,20,12,0.35)" stroke-width="1.2"></circle>
+              </svg>
+            </div>
 
-            <form action="/api/contact" method="POST" data-contact-form>
-              <div class="form-grid">
-                <div class="form-row-2">
-                  <div class="form-field">
-                    <label for="f-name">Your name <span aria-hidden="true">*</span></label>
-                    <input type="text" id="f-name" name="name" autocomplete="name" required>
-                  </div>
-                  <div class="form-field">
-                    <label for="f-phone">Phone number <span aria-hidden="true">*</span></label>
-                    <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="(402) 555-0123" required>
-                  </div>
+            <div class="repair-tag-body">
+              <div class="tag-head">
+                <div>
+                  <span class="tag-kicker">Repair &amp; drop-off tag</span>
+                  <h3>Request a drop-off</h3>
                 </div>
-
-                <div class="form-field">
-                  <label for="f-email">Email address</label>
-                  <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.com">
-                </div>
-
-                <div class="form-row-2">
-                  <div class="form-field">
-                    <label for="f-vehicle">Bike or vehicle type</label>
-                    <select id="f-vehicle" name="vehicle">
-                      <option value="Bike">Bike</option>
-                      <option value="E-bike">E-bike</option>
-                      <option value="Scooter">Scooter</option>
-                      <option value="Moped">Moped</option>
-                      <option value="Exercise bike">Exercise bike</option>
-                      <option value="Other">Other</option>
-                    </select>
-                  </div>
-                  <div class="form-field">
-                    <label for="f-issue">Service needed</label>
-                    <select id="f-issue" name="issue">
-                      <option value="Tune-up">Tune-up</option>
-                      <option value="Flat">Flat</option>
-                      <option value="Brakes">Brakes</option>
-                      <option value="Shifting">Shifting</option>
-                      <option value="Wheel">Wheel</option>
-                      <option value="Assembly">Assembly</option>
-                      <option value="Not sure">Not sure</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div class="form-field">
-                  <label for="f-dropoff">Preferred drop-off window</label>
-                  <input type="text" id="f-dropoff" name="drop_off" placeholder="Weekday evenings or Saturday">
-                </div>
-
-                <div class="form-field">
-                  <label for="f-message">Notes about your bike</label>
-                  <textarea id="f-message" name="message" rows="4" placeholder="Brand, model, or what needs work"></textarea>
-                </div>
-
-                <div class="hp-field" aria-hidden="true">
-                  <label for="f-website">Website</label>
-                  <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
-                </div>
-
-                <button class="btn btn-accent form-submit" type="submit" data-form-submit>Request drop-off time</button>
-
-                <div class="form-status" role="status" aria-live="polite" data-form-status hidden></div>
-
-                <p class="form-reassure">
-                  No instant booking&mdash;I&rsquo;ll follow up by text or phone to confirm a time. Need a quicker answer? <a href="sms:+14026775957">Text me</a>.
-                </p>
+                <span class="tag-claim-no" aria-hidden="true">No. 0142</span>
               </div>
-            </form>
+              <p class="form-sub">Share a few details about what you&rsquo;re riding and when works best to swing by</p>
+
+              <form action="/api/contact" method="POST" data-contact-form>
+                <div class="form-grid">
+                  <div class="form-row-2">
+                    <div class="form-field">
+                      <label for="f-name">Your name <span aria-hidden="true">*</span></label>
+                      <input type="text" id="f-name" name="name" autocomplete="name" required>
+                    </div>
+                    <div class="form-field">
+                      <label for="f-phone">Phone number <span aria-hidden="true">*</span></label>
+                      <input type="tel" id="f-phone" name="phone" autocomplete="tel" placeholder="(402) 555-0123" required>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="f-email">Email address</label>
+                    <input type="email" id="f-email" name="email" autocomplete="email" placeholder="you@example.com">
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-field">
+                      <label for="f-vehicle">Bike or vehicle type</label>
+                      <select id="f-vehicle" name="vehicle">
+                        <option value="Bike">Bike</option>
+                        <option value="E-bike">E-bike</option>
+                        <option value="Scooter">Scooter</option>
+                        <option value="Moped">Moped</option>
+                        <option value="Exercise bike">Exercise bike</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+                    <div class="form-field">
+                      <label for="f-issue">Service needed</label>
+                      <select id="f-issue" name="issue">
+                        <option value="Tune-up">Tune-up</option>
+                        <option value="Flat">Flat</option>
+                        <option value="Brakes">Brakes</option>
+                        <option value="Shifting">Shifting</option>
+                        <option value="Wheel">Wheel</option>
+                        <option value="Assembly">Assembly</option>
+                        <option value="Not sure">Not sure</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="f-dropoff">Preferred drop-off window</label>
+                    <input type="text" id="f-dropoff" name="drop_off" placeholder="Weekday evenings or Saturday">
+                  </div>
+
+                  <div class="form-field">
+                    <label for="f-message">Notes about your bike</label>
+                    <textarea id="f-message" name="message" rows="4" placeholder="Brand, model, or what needs work"></textarea>
+                  </div>
+
+                  <div class="hp-field" aria-hidden="true">
+                    <label for="f-website">Website</label>
+                    <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+                  </div>
+
+                  <button class="btn btn-accent form-submit" type="submit" data-form-submit>Request drop-off time</button>
+
+                  <div class="form-status" role="status" aria-live="polite" data-form-status hidden></div>
+
+                  <p class="form-reassure">
+                    No instant booking&mdash;I&rsquo;ll follow up by text or phone to confirm a time. Need a quicker answer? <a href="sms:+14026775957">Text me</a>.
+                  </p>
+                </div>
+              </form>
+            </div>
+
+            <aside class="repair-tag-stub" aria-hidden="true">
+              <div class="stub-top">
+                <span class="stub-kicker">Claim stub</span>
+                <span class="stub-claim-no">No. 0142</span>
+              </div>
+              <div class="stub-info">
+                <span class="stub-shop">Marino Bicycle Clinic</span>
+                <span>Gretna, NE</span>
+                <span class="stub-phone">(402) 677-5957</span>
+                <span>M&ndash;F 10&ndash;8 &middot; Sat 12&ndash;5</span>
+              </div>
+              <p class="stub-note">Tear along perforation &middot; Keep for pickup</p>
+            </aside>
           </div>
 
-          <!-- Direct Contact + Embedded Map on RIGHT -->
-          <div class="contact-panel">
+          <!-- Shop Counter Card + Embedded Map on RIGHT -->
+          <div class="contact-panel counter-card">
             <div>
+              <span class="counter-kicker">Counter card &middot; Direct line</span>
               <h3>Reach Ross directly</h3>
               <p class="contact-panel-lead">A quick text during shop hours is the fastest way to set a drop-off time</p>
             </div>
