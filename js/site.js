@@ -52,6 +52,7 @@
           // Keep choice in memory.
         }
         sync();
+        document.dispatchEvent(new CustomEvent('marino:theme', { detail: { theme: preference } }));
       });
     }
   }
@@ -525,6 +526,47 @@
 
     var submitBtn = form.querySelector('[data-form-submit]');
     var statusEl = form.querySelector('[data-form-status]');
+    var turnstileEl = form.querySelector('[data-turnstile-widget]');
+    var sitekey = turnstileEl ? turnstileEl.getAttribute('data-sitekey') : '';
+    var widgetId = null;
+    var turnstileToken = '';
+
+    function getTurnstileTheme() {
+      return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    }
+
+    function renderTurnstile() {
+      if (!turnstileEl || !sitekey || widgetId !== null) return;
+      if (!window.turnstile || typeof window.turnstile.render !== 'function') return;
+      widgetId = window.turnstile.render(turnstileEl, {
+        sitekey: sitekey,
+        action: 'contact',
+        theme: getTurnstileTheme(),
+        size: 'flexible',
+        callback: function (token) {
+          turnstileToken = token || '';
+        },
+        'expired-callback': function () {
+          turnstileToken = '';
+        },
+        'error-callback': function () {
+          turnstileToken = '';
+        }
+      });
+    }
+
+    window.onMarinoTurnstileLoad = renderTurnstile;
+    renderTurnstile();
+    window.addEventListener('load', renderTurnstile);
+
+    document.addEventListener('marino:theme', function () {
+      if (widgetId !== null && window.turnstile && typeof window.turnstile.remove === 'function') {
+        window.turnstile.remove(widgetId);
+        widgetId = null;
+        turnstileToken = '';
+        renderTurnstile();
+      }
+    });
 
     function showStatus(type, message) {
       if (!statusEl) return;
@@ -547,6 +589,20 @@
       event.preventDefault();
       if (typeof form.reportValidity === 'function' && !form.reportValidity()) return;
 
+      var token = turnstileToken;
+      if (!token && widgetId !== null && window.turnstile && typeof window.turnstile.getResponse === 'function') {
+        token = window.turnstile.getResponse(widgetId) || '';
+      }
+      if (!token) {
+        var tokenInput = form.querySelector('input[name="cf-turnstile-response"]');
+        if (tokenInput && tokenInput.value) token = tokenInput.value;
+      }
+
+      if (turnstileEl && !token) {
+        showStatus('error', 'Please complete the verification check above before sending. If it did not load, please text or call (402) 677-5957.');
+        return;
+      }
+
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Sending...';
@@ -558,6 +614,9 @@
       formData.forEach(function (value, key) {
         body[key] = value;
       });
+      if (turnstileEl) {
+        body['cf-turnstile-response'] = token;
+      }
 
       fetch(form.action, {
         method: 'POST',
@@ -582,6 +641,10 @@
           showStatus('error', 'Could not reach the shop form right now. Please text or call (402) 677-5957 instead.');
         })
         .finally(function () {
+          turnstileToken = '';
+          if (widgetId !== null && window.turnstile && typeof window.turnstile.reset === 'function') {
+            window.turnstile.reset(widgetId);
+          }
           if (submitBtn) {
             submitBtn.disabled = false;
             submitBtn.textContent = 'Request drop-off time';

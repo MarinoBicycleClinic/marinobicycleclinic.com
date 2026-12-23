@@ -85,8 +85,9 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/source-sans-3-latin.woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" href="images/hero/home-bench.avif" imagesrcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" imagesizes="100vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/marino.css?v=clinic-1">
-  <script defer src="js/site.js?v=clinic-1"></script>
+  <link rel="stylesheet" href="css/marino.css?v=clinic-2">
+  <script defer src="js/site.js?v=clinic-2"></script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onMarinoTurnstileLoad&render=explicit" async defer></script>
 
   <link rel="icon" href="/favicon.svg?v=clinic-1" type="image/svg+xml">
   <link rel="icon" href="/favicon-32x32.png?v=clinic-1" sizes="32x32" type="image/png">
@@ -1233,6 +1234,12 @@
                     <label for="f-website">Website</label>
                     <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
                   </div>
+
+                  <div class="form-turnstile" data-turnstile-widget data-sitekey="0x4AAAAAAG-x2aCBBOk1nSDV"></div>
+
+                  <noscript>
+                    <p class="form-reassure">JavaScript is required to submit this form. Please text or call <a href="tel:+14026775957">(402) 677-5957</a> instead.</p>
+                  </noscript>
 
                   <button class="btn btn-accent form-submit" type="submit" data-form-submit>Request drop-off time</button>
 

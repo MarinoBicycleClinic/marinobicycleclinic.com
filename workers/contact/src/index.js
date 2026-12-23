@@ -9,6 +9,9 @@ const SENDER_NAME = "Marino Bicycle Clinic";
 const REDIRECT_OK = "https://marinobicycleclinic.com/?sent=1#contact";
 const MAX_BODY_BYTES = 16384;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EXPECTED_TURNSTILE_ACTION = "contact";
+const DEFAULT_TURNSTILE_HOSTNAMES = "marinobicycleclinic.com,www.marinobicycleclinic.com";
+const TURNSTILE_SITEVERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 function corsHeaders(origin) {
   const headers = new Headers();
@@ -141,6 +144,73 @@ function buildEmailContent(fields) {
   return { text, html };
 }
 
+async function verifyTurnstile(token, clientIp, env) {
+  const secret = typeof env.TURNSTILE_SECRET === "string" ? env.TURNSTILE_SECRET.trim() : "";
+  const rawHostnames = env.TURNSTILE_HOSTNAMES || DEFAULT_TURNSTILE_HOSTNAMES;
+  const expectedHostnames = new Set(
+    String(rawHostnames)
+      .split(",")
+      .map((hostname) => hostname.trim().toLowerCase())
+      .filter(Boolean)
+  );
+
+  if (!secret) {
+    return { ok: false, reason: "missing_secret", errorCodes: [], action: null, hostname: null };
+  }
+  if (expectedHostnames.size === 0) {
+    return { ok: false, reason: "missing_hostnames", errorCodes: [], action: null, hostname: null };
+  }
+  if (typeof token !== "string" || token.length === 0 || token.length > 2048) {
+    return { ok: false, reason: "invalid_token_shape", errorCodes: [], action: null, hostname: null };
+  }
+
+  const body = new URLSearchParams({
+    secret,
+    response: token,
+  });
+  if (clientIp) {
+    body.set("remoteip", clientIp);
+  }
+
+  let result;
+  try {
+    const response = await fetch(TURNSTILE_SITEVERIFY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: AbortSignal.timeout(10_000),
+      body,
+    });
+    if (!response.ok) {
+      return {
+        ok: false,
+        reason: `siteverify_http_${response.status}`,
+        errorCodes: [],
+        action: null,
+        hostname: null,
+      };
+    }
+    result = await response.json();
+  } catch {
+    return { ok: false, reason: "siteverify_error", errorCodes: [], action: null, hostname: null };
+  }
+
+  const errorCodes = Array.isArray(result?.["error-codes"]) ? result["error-codes"] : [];
+  const action = typeof result?.action === "string" ? result.action : null;
+  const hostname = typeof result?.hostname === "string" ? result.hostname.toLowerCase() : null;
+
+  if (result?.success !== true) {
+    return { ok: false, reason: "challenge_failed", errorCodes, action, hostname };
+  }
+  if (action !== EXPECTED_TURNSTILE_ACTION) {
+    return { ok: false, reason: "action_mismatch", errorCodes, action, hostname };
+  }
+  if (!hostname || !expectedHostnames.has(hostname)) {
+    return { ok: false, reason: "hostname_mismatch", errorCodes, action, hostname };
+  }
+
+  return { ok: true };
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin");
@@ -148,7 +218,7 @@ export default {
     const wantsJson = accept.includes("application/json");
 
     if (request.method === "OPTIONS") {
-      if (origin && !ALLOWED_ORIGINS.has(origin)) {
+      if (!origin || !ALLOWED_ORIGINS.has(origin)) {
         return jsonResponse({ ok: false, error: "Forbidden origin" }, 403, origin);
       }
       return new Response(null, { status: 204, headers: corsHeaders(origin) });
@@ -163,8 +233,28 @@ export default {
       );
     }
 
-    if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    if (!origin || !ALLOWED_ORIGINS.has(origin)) {
+      console.log(JSON.stringify({ event: "origin_rejected", origin: origin ?? null }));
       return jsonResponse({ ok: false, error: "Forbidden origin" }, 403, origin);
+    }
+
+    const clientIp = request.headers.get("CF-Connecting-IP") || "";
+    if (env.CONTACT_RATE_LIMITER) {
+      const { success: withinLimit } = await env.CONTACT_RATE_LIMITER.limit({
+        key: clientIp ? `contact:${clientIp}` : "contact:unknown",
+      });
+      if (!withinLimit) {
+        console.log(JSON.stringify({ event: "rate_limited" }));
+        return jsonResponse(
+          {
+            ok: false,
+            error: "Too many requests. Please wait a minute and try again, or text (402) 677-5957.",
+          },
+          429,
+          origin,
+          { "Retry-After": "60" }
+        );
+      }
     }
 
     const contentLength = Number(request.headers.get("Content-Length") || "0");
@@ -189,6 +279,27 @@ export default {
         return jsonResponse({ ok: true }, 200, origin);
       }
       return Response.redirect(REDIRECT_OK, 303);
+    }
+
+    const turnstileCheck = await verifyTurnstile(raw["cf-turnstile-response"], clientIp, env);
+    if (!turnstileCheck.ok) {
+      console.log(
+        JSON.stringify({
+          event: "turnstile_rejected",
+          reason: turnstileCheck.reason,
+          errorCodes: turnstileCheck.errorCodes ?? [],
+          action: turnstileCheck.action ?? null,
+          hostname: turnstileCheck.hostname ?? null,
+        })
+      );
+      return jsonResponse(
+        {
+          ok: false,
+          error: "Verification failed. Please complete the check and try again, or text (402) 677-5957.",
+        },
+        403,
+        origin
+      );
     }
 
     const fields = {

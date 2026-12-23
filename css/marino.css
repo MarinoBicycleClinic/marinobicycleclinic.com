@@ -3036,6 +3036,10 @@ html:not(.js) .wizard-stage {
   pointer-events: none;
 }
 
+.form-turnstile {
+  min-height: 65px;
+}
+
 .form-submit {
   width: 100%;
   min-height: 48px;
