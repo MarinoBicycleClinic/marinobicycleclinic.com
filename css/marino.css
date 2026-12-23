@@ -9,11 +9,43 @@
    Self-hosted Fonts
    -------------------------------------------------------------------------- */
 @font-face {
-  font-family: "Bricolage Grotesque";
+  font-family: "Barlow Condensed";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 600;
   font-display: swap;
-  src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  src: url("../fonts/barlow-condensed-600-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-700-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Barlow Condensed";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../fonts/barlow-condensed-800-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-400-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/ibm-plex-mono-500-latin.woff2") format("woff2");
 }
 
 @font-face {
@@ -25,61 +57,86 @@
 }
 
 /* --------------------------------------------------------------------------
-   Design Tokens — Unified Warm Ramp (Light & Dark)
+   Design Tokens — Real Shop Palette (Light & Dark)
    -------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* Warm Workshop Palette — Light Mode */
-  --paper: #F7F4EE;
-  --surface: #FDFBF7;
-  --surface-alt: #EFE9DF;
-  --surface-raised: #E7DFD3;
-  --deep: #181614;
-  --deep-2: #211F1C;
-  --deepest: #12110F;
+  --paper: #F4F1EA;
+  --surface: #FCFBF8;
+  --surface-alt: #EAE4D8;
+  --surface-raised: #E0D7C6;
+  --pegboard: #E7DBCA;
+  --peg-hole: rgba(58, 42, 26, 0.17);
+  --deep: #171816;
+  --deep-2: #21231F;
+  --deepest: #10110F;
 
-  --ink: #1F1B16;
-  --ink-secondary: #534B42;
-  --ink-muted: #6E655B;
-  --ink-on-deep: #EFE9DE;
-  --ink-on-deep-secondary: #B5AEA2;
-  --ink-on-deep-muted: #938C80;
+  --ink: #1C1A17;
+  --ink-secondary: #4B453C;
+  --ink-muted: #5E564B;
+  --ink-on-deep: #F0ECE3;
+  --ink-on-deep-secondary: #BCB5A8;
+  --ink-on-deep-muted: #9F988B;
 
-  --accent: #742F2C;
-  --accent-hover: #873733;
-  --accent-ink: #FDFBF7;
-  --accent-text: #742F2C;
-  --accent-on-deep: #D98E82;
+  /* Tool-chest red (sampled from Craftsman chest in 7.webp / home-bench.webp) */
+  --accent: #A6261E;
+  --accent-hover: #8C1E17;
+  --accent-ink: #FCFBF8;
+  --accent-text: #9B221A;
+  --accent-on-deep: #F08A7E;
 
-  --positive: #2D7A52;
-  --positive-on-deep: #4CC38A;
-  --negative: #B8423B;
-  --negative-on-deep: #D97A73;
-  --star: #B57614;
-  --star-on-deep: #E5B454;
+  /* Work-mat green secondary (sampled from 2.webp / 7.webp / 5.webp) */
+  --mat-green: #224C34;
+  --mat-green-ink: #FCFBF8;
+  --mat-green-soft: rgba(34, 76, 52, 0.09);
+  --mat-green-on-deep: #76C797;
 
-  --border: rgba(31, 27, 22, 0.09);
-  --border-strong: rgba(31, 27, 22, 0.18);
-  --border-on-deep: rgba(239, 233, 222, 0.09);
-  --border-on-deep-strong: rgba(239, 233, 222, 0.20);
+  /* Manila repair tag stock */
+  --manila: #F4E9CE;
+  --manila-stub: #ECE0BF;
+  --manila-border: #C0AD82;
+  --manila-ink: #221D16;
+  --manila-muted: #594C39;
+  --manila-input-bg: rgba(252, 251, 248, 0.65);
+  --grommet-ring: #9B3626;
+  --string-color: #9E8A64;
 
-  --header-bg: #F7F4EE;
-  --header-bg-scrolled: #FDFBF7;
-  --header-ink: #1F1B16;
-  --header-ink-muted: #534B42;
-  --header-border: rgba(31, 27, 22, 0.09);
+  /* Enamel head badge */
+  --badge-enamel: #A6261E;
+  --badge-inner: #171816;
+  --badge-cream: #FCFBF8;
+  --badge-brass: #D8BE86;
+
+  --positive: #224C34;
+  --positive-on-deep: #76C797;
+  --negative: #A6261E;
+  --negative-on-deep: #F08A7E;
+  --star: #945B0A;
+  --star-on-deep: #E8B857;
+
+  --border: rgba(28, 26, 23, 0.12);
+  --border-strong: rgba(28, 26, 23, 0.24);
+  --border-on-deep: rgba(240, 236, 227, 0.11);
+  --border-on-deep-strong: rgba(240, 236, 227, 0.24);
+
+  --header-bg: #F4F1EA;
+  --header-bg-scrolled: #FCFBF8;
+  --header-ink: #1C1A17;
+  --header-ink-muted: #4B453C;
+  --header-border: rgba(28, 26, 23, 0.12);
 
   /* Typography */
-  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Geometry, Depth & Motion */
   --max-w: 1120px;
-  --radius-panel: 16px;
-  --radius-card: 12px;
-  --radius-ctrl: 8px;
-  --radius-sm: 4px;
+  --radius-panel: 4px;
+  --radius-card: 4px;
+  --radius-ctrl: 4px;
+  --radius-sm: 2px;
   --shadow-sm: 0 1px 2px rgba(24, 22, 20, 0.05);
   --shadow-md: 0 8px 24px rgba(24, 22, 20, 0.06);
   --shadow-lg: 0 16px 40px rgba(24, 22, 20, 0.14);
@@ -95,89 +152,131 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #161513;
-    --surface: #201E1B;
-    --surface-alt: #1A1816;
-    --surface-raised: #292622;
-    --deep: #12110F;
-    --deep-2: #1C1A17;
-    --deepest: #100F0D;
+    --paper: #151513;
+    --surface: #1E1D1A;
+    --surface-alt: #191815;
+    --surface-raised: #272520;
+    --pegboard: #1E1B17;
+    --peg-hole: rgba(235, 224, 204, 0.08);
+    --deep: #111210;
+    --deep-2: #1B1C19;
+    --deepest: #0D0E0C;
 
-    --ink: #EFE9DE;
-    --ink-secondary: #B5AEA2;
-    --ink-muted: #938C80;
-    --ink-on-deep: #EFE9DE;
-    --ink-on-deep-secondary: #B5AEA2;
-    --ink-on-deep-muted: #938C80;
+    --ink: #F0ECE3;
+    --ink-secondary: #BCB5A8;
+    --ink-muted: #9F988B;
+    --ink-on-deep: #F0ECE3;
+    --ink-on-deep-secondary: #BCB5A8;
+    --ink-on-deep-muted: #9F988B;
 
-    --accent: #863834;
-    --accent-hover: #99433E;
-    --accent-ink: #FDFBF7;
-    --accent-text: #D98E82;
-    --accent-on-deep: #D98E82;
+    --accent: #B02A21;
+    --accent-hover: #C4342A;
+    --accent-ink: #FCFBF8;
+    --accent-text: #F08A7E;
+    --accent-on-deep: #F08A7E;
 
-    --positive: #4CC38A;
-    --positive-on-deep: #4CC38A;
-    --negative: #D97A73;
-    --negative-on-deep: #D97A73;
-    --star: #E5B454;
-    --star-on-deep: #E5B454;
+    --mat-green: #76C797;
+    --mat-green-ink: #111A14;
+    --mat-green-soft: rgba(118, 199, 151, 0.12);
+    --mat-green-on-deep: #76C797;
 
-    --border: rgba(239, 233, 222, 0.09);
-    --border-strong: rgba(239, 233, 222, 0.20);
-    --header-bg: #161513;
-    --header-bg-scrolled: #1A1816;
-    --header-ink: #EFE9DE;
-    --header-ink-muted: #B5AEA2;
-    --header-border: rgba(239, 233, 222, 0.09);
+    --manila: #28231B;
+    --manila-stub: #211D16;
+    --manila-border: #554936;
+    --manila-ink: #F2ECE0;
+    --manila-muted: #BEB39F;
+    --manila-input-bg: rgba(15, 13, 10, 0.45);
+    --grommet-ring: #C4473A;
+    --string-color: #A6936D;
+
+    --badge-enamel: #B02A21;
+    --badge-inner: #151513;
+    --badge-cream: #F5F2EC;
+    --badge-brass: #D8BE86;
+
+    --positive: #76C797;
+    --positive-on-deep: #76C797;
+    --negative: #F08A7E;
+    --negative-on-deep: #F08A7E;
+    --star: #E8B857;
+    --star-on-deep: #E8B857;
+
+    --border: rgba(240, 236, 227, 0.10);
+    --border-strong: rgba(240, 236, 227, 0.22);
+    --header-bg: #151513;
+    --header-bg-scrolled: #191815;
+    --header-ink: #F0ECE3;
+    --header-ink-muted: #BCB5A8;
+    --header-border: rgba(240, 236, 227, 0.10);
 
     --shadow-sm: none;
     --shadow-md: none;
-    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #161513;
-  --surface: #201E1B;
-  --surface-alt: #1A1816;
-  --surface-raised: #292622;
-  --deep: #12110F;
-  --deep-2: #1C1A17;
-  --deepest: #100F0D;
+  --paper: #151513;
+  --surface: #1E1D1A;
+  --surface-alt: #191815;
+  --surface-raised: #272520;
+  --pegboard: #1E1B17;
+  --peg-hole: rgba(235, 224, 204, 0.08);
+  --deep: #111210;
+  --deep-2: #1B1C19;
+  --deepest: #0D0E0C;
 
-  --ink: #EFE9DE;
-  --ink-secondary: #B5AEA2;
-  --ink-muted: #938C80;
-  --ink-on-deep: #EFE9DE;
-  --ink-on-deep-secondary: #B5AEA2;
-  --ink-on-deep-muted: #938C80;
+  --ink: #F0ECE3;
+  --ink-secondary: #BCB5A8;
+  --ink-muted: #9F988B;
+  --ink-on-deep: #F0ECE3;
+  --ink-on-deep-secondary: #BCB5A8;
+  --ink-on-deep-muted: #9F988B;
 
-  --accent: #863834;
-  --accent-hover: #99433E;
-  --accent-ink: #FDFBF7;
-  --accent-text: #D98E82;
-  --accent-on-deep: #D98E82;
+  --accent: #B02A21;
+  --accent-hover: #C4342A;
+  --accent-ink: #FCFBF8;
+  --accent-text: #F08A7E;
+  --accent-on-deep: #F08A7E;
 
-  --positive: #4CC38A;
-  --positive-on-deep: #4CC38A;
-  --negative: #D97A73;
-  --negative-on-deep: #D97A73;
-  --star: #E5B454;
-  --star-on-deep: #E5B454;
+  --mat-green: #76C797;
+  --mat-green-ink: #111A14;
+  --mat-green-soft: rgba(118, 199, 151, 0.12);
+  --mat-green-on-deep: #76C797;
 
-  --border: rgba(239, 233, 222, 0.09);
-  --border-strong: rgba(239, 233, 222, 0.20);
-  --header-bg: #161513;
-  --header-bg-scrolled: #1A1816;
-  --header-ink: #EFE9DE;
-  --header-ink-muted: #B5AEA2;
-  --header-border: rgba(239, 233, 222, 0.09);
+  --manila: #28231B;
+  --manila-stub: #211D16;
+  --manila-border: #554936;
+  --manila-ink: #F2ECE0;
+  --manila-muted: #BEB39F;
+  --manila-input-bg: rgba(15, 13, 10, 0.45);
+  --grommet-ring: #C4473A;
+  --string-color: #A6936D;
+
+  --badge-enamel: #B02A21;
+  --badge-inner: #151513;
+  --badge-cream: #F5F2EC;
+  --badge-brass: #D8BE86;
+
+  --positive: #76C797;
+  --positive-on-deep: #76C797;
+  --negative: #F08A7E;
+  --negative-on-deep: #F08A7E;
+  --star: #E8B857;
+  --star-on-deep: #E8B857;
+
+  --border: rgba(240, 236, 227, 0.10);
+  --border-strong: rgba(240, 236, 227, 0.22);
+  --header-bg: #151513;
+  --header-bg-scrolled: #191815;
+  --header-ink: #F0ECE3;
+  --header-ink-muted: #BCB5A8;
+  --header-border: rgba(240, 236, 227, 0.10);
 
   --shadow-sm: none;
   --shadow-md: none;
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
 
 /* --------------------------------------------------------------------------
@@ -221,9 +320,9 @@ img {
 h1, h2, h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1.04;
 }
 
 h1, h2 {
@@ -332,12 +431,19 @@ a:hover {
   border-top-color: var(--border-on-deep);
 }
 
+.band-pegboard {
+  background-color: var(--pegboard);
+  background-image: radial-gradient(circle, var(--peg-hole) 1.5px, transparent 1.75px);
+  background-size: 20px 20px;
+  color: var(--ink);
+}
+
 /* Display Typography & Quiet Section Labels */
 .display-xl {
-  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.625rem, 5.4vw, 4.35rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.005em;
   color: var(--ink);
 }
 
@@ -346,21 +452,22 @@ a:hover {
 }
 
 .display-lg {
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font-size: clamp(2rem, 3.6vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: 0;
 }
 
 .eyebrow,
 .work-tag {
   display: inline-block;
   margin: 0 0 12px;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.06em;
   line-height: 1.3;
+  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
@@ -369,7 +476,7 @@ a:hover {
 }
 
 .mono-num {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -460,18 +567,16 @@ a:hover {
   color: var(--accent-ink);
 }
 
-.band-deep .btn-accent,
-.pkg-featured .btn-accent {
-  background: #863834;
-  border-color: #863834;
-  color: #FDFBF7;
+.band-deep .btn-accent {
+  background: #B02A21;
+  border-color: #B02A21;
+  color: #FCFBF8;
 }
 
-.band-deep .btn-accent:hover,
-.pkg-featured .btn-accent:hover {
-  background: #99433E;
-  border-color: #99433E;
-  color: #FDFBF7;
+.band-deep .btn-accent:hover {
+  background: #C4342A;
+  border-color: #C4342A;
+  color: #FCFBF8;
 }
 
 .btn-outline-deep {
