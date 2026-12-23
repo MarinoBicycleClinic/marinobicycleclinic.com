@@ -86,7 +86,7 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/space-grotesk-latin.woff2" crossorigin>
   <link rel="preload" as="image" type="image/avif" href="images/hero/home-bench.avif" imagesrcset="images/hero/home-bench-800.avif 800w, images/hero/home-bench.avif 1484w" imagesizes="(min-width: 900px) 46vw, 94vw" fetchpriority="high">
 
-  <link rel="stylesheet" href="css/marino.css?v=workshop-1">
+  <link rel="stylesheet" href="css/marino.css?v=workshop-2">
   <script defer src="js/site.js?v=workshop-1"></script>
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -1226,12 +1226,12 @@
   </main>
 
   <!-- ====================================================================
-       9. 3-COLUMN WORKSHOP FOOTER
+       9. FOOTER
        ==================================================================== -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
-      <div class="footer-grid">
-        <div>
+      <div class="footer-top">
+        <div class="footer-brand-col">
           <div class="footer-brand">
             <picture>
               <source srcset="images/bicycle-128.webp" type="image/webp">
@@ -1239,43 +1239,41 @@
             </picture>
             <span class="footer-name">Marino Bicycle Clinic</span>
           </div>
-          <p class="footer-summary">
-            Independent bicycle, e-bike, moped, and scooter repair from a one-mechanic home workshop in Gretna, Nebraska.
-          </p>
         </div>
 
-        <div>
-          <h2 class="footer-heading">Shop Navigation</h2>
-          <ul class="footer-list">
-            <li><a href="#pricing">Posted Pricing</a></li>
-            <li><a href="#ride-check">Ride-Ready Check</a></li>
-            <li><a href="#reviews">Customer Reviews</a></li>
-            <li><a href="#photos">Workshop Gallery</a></li>
-            <li><a href="#faq">Common Questions</a></li>
-            <li><a href="#visit">Visit &amp; Request</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="footer-heading">Hours &amp; Contact</h2>
-          <p class="footer-hours">
-            Mon&ndash;Fri 10am&ndash;8pm &middot; Sat 12pm&ndash;5pm<br>
-            Closed Sunday
-          </p>
-          <ul class="footer-list">
-            <li><a class="mono-num" href="tel:+14026775957">(402) 677-5957</a></li>
-            <li><a href="mailto:tanbri53@gmail.com">tanbri53@gmail.com</a></li>
-          </ul>
-          <div class="footer-inline-links">
-            <a href="https://www.google.com/search?hl=en&amp;q=marino%20bicycle%20clinic#lrd=0x8793f153a4bd4b3f:0xdc59e2ac494461e7,1,,," target="_blank" rel="noopener">Google</a>
-            <a href="https://www.yelp.com/biz/marino-bicycle-clinic-omaha" target="_blank" rel="noopener">Yelp</a>
-            <a href="https://nextdoor.com/pages/ross-marino-bicycle-clinic-omaha-ne/" target="_blank" rel="noopener">Nextdoor</a>
-          </div>
-        </div>
+        <ul class="footer-links" aria-label="Footer contact links">
+          <li>
+            <a href="tel:+14026775957">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>(402) 677-5957</span>
+            </a>
+          </li>
+          <li>
+            <a href="mailto:tanbri53@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>tanbri53@gmail.com</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://nextdoor.com/pages/ross-marino-bicycle-clinic-omaha-ne/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+                <path d="M10 21v-6h4v6"></path>
+              </svg>
+              <span>Nextdoor</span>
+            </a>
+          </li>
+        </ul>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; Marino Bicycle Clinic &middot; Gretna, Nebraska</span>
+        <span>&copy; Marino Bicycle Clinic</span>
         <a class="back-top" href="#top">Back to top &uarr;</a>
       </div>
     </div>

@@ -52,13 +52,13 @@
   --ink-on-deep: #F5F2EC;
   --ink-on-deep-muted: #C0C5CA;
 
-  --accent: #C13924;
-  --accent-hover: #D6452E;
+  --accent: #742F2C;
+  --accent-hover: #8C3B36;
   --accent-ink: #FFFFFF;
-  --accent-text: #A62D1B;
-  --accent-on-deep: #F0725C;
+  --accent-text: #6B2A28;
+  --accent-on-deep: #D48D80;
 
-  --detail: #B83724;
+  --detail: #8F342E;
   --open-dot: #2F855A;
   --star: #B8780A;
   --star-on-deep: #F2BC4B;
@@ -110,11 +110,11 @@
     --ink-on-deep: #F2EFE9;
     --ink-on-deep-muted: #AEB4BC;
 
-    --accent: #C93E28;
-    --accent-hover: #DC4B34;
+    --accent: #863834;
+    --accent-hover: #9C443F;
     --accent-ink: #FFFFFF;
-    --accent-text: #F0725C;
-    --accent-on-deep: #F0725C;
+    --accent-text: #D48D80;
+    --accent-on-deep: #D48D80;
 
     --open-dot: #48BB78;
     --star: #F2BC4B;
@@ -147,11 +147,11 @@
   --ink-on-deep: #F2EFE9;
   --ink-on-deep-muted: #AEB4BC;
 
-  --accent: #C93E28;
-  --accent-hover: #DC4B34;
+  --accent: #863834;
+  --accent-hover: #9C443F;
   --accent-ink: #FFFFFF;
-  --accent-text: #F0725C;
-  --accent-on-deep: #F0725C;
+  --accent-text: #D48D80;
+  --accent-on-deep: #D48D80;
 
   --open-dot: #48BB78;
   --star: #F2BC4B;
@@ -2415,7 +2415,7 @@ html:not(.js) .wizard-stage {
 }
 
 .form-status.is-error {
-  background: rgba(184, 55, 36, 0.12);
+  background: rgba(143, 52, 46, 0.12);
   border: 1px solid var(--detail);
   color: var(--ink);
 }
@@ -2525,34 +2525,29 @@ a.contact-v:hover {
 }
 
 /* --------------------------------------------------------------------------
-   9. 3-Column Workshop Footer
+   9. Footer
    -------------------------------------------------------------------------- */
 .site-footer {
   background: var(--deepest);
   color: var(--ink-on-deep);
   border-top: 1px solid var(--border-on-deep);
-  padding-top: 52px;
+  padding-top: 44px;
   padding-bottom: max(28px, env(safe-area-inset-bottom));
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px 44px;
-  padding-bottom: 34px;
-}
-
-@media (min-width: 760px) {
-  .footer-grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1fr);
-  }
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px 40px;
+  padding-bottom: 28px;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 12px;
 }
 
 .footer-mark {
@@ -2568,25 +2563,7 @@ a.contact-v:hover {
   color: var(--ink-on-deep);
 }
 
-.footer-summary {
-  margin: 0;
-  max-width: 34ch;
-  font-size: 0.94rem;
-  line-height: 1.5;
-  color: var(--ink-on-deep-muted);
-}
-
-.footer-heading {
-  margin: 0 0 12px;
-  font-family: var(--font-label);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-on-deep);
-}
-
-.footer-list {
+.footer-links {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2594,47 +2571,40 @@ a.contact-v:hover {
   gap: 4px;
 }
 
-.footer-list a {
+.footer-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  color: var(--ink-on-deep-muted);
-  font-size: 0.95rem;
+  gap: 11px;
+  min-height: 44px;
+  color: var(--ink-on-deep);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   text-decoration: none;
 }
 
-.footer-list a:hover {
-  color: var(--ink-on-deep);
-}
-
-.footer-hours {
-  margin: 0 0 10px;
-  font-size: 0.93rem;
-  color: var(--ink-on-deep-muted);
-  line-height: 1.45;
-}
-
-.footer-inline-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin-top: 8px;
-}
-
-.footer-inline-links a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--ink-on-deep-muted);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.footer-inline-links a:hover {
+.footer-links svg {
+  width: 19px;
+  height: 19px;
   color: var(--accent-on-deep);
+  flex: none;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.footer-links a:hover {
+  color: var(--accent-on-deep);
+}
+
+.footer-links a:hover svg {
+  color: var(--ink-on-deep);
 }
 
 .footer-bottom {
