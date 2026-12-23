@@ -2193,6 +2193,19 @@ html:not(.js) .wizard-stage {
   flex: none;
 }
 
+.review-summary-award {
+  align-items: flex-start;
+  padding-block: 4px;
+}
+
+.review-summary-award .review-summary-icon {
+  margin-top: 2px;
+}
+
+.review-award-years {
+  white-space: nowrap;
+}
+
 .badge-score {
   font-family: var(--font-mono);
   color: var(--ink-on-deep);
