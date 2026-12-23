@@ -2616,7 +2616,7 @@ a.contact-v:hover {
   z-index: 150;
   min-height: 44px;
   padding: 12px 20px;
-  border-radius: var(--radius-ctrl);
+  border-radius: 999px;
   box-shadow: 0 8px 24px rgba(18, 17, 15, 0.28);
   transition:
     transform var(--dur-med) var(--ease),
