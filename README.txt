@@ -1,3 +1,5 @@
+[![pages-build-deployment](https://github.com/MarinoBicycleClinic/marinobicycleclinic.com/actions/workflows/pages/pages-build-deployment/badge.svg)](https://github.com/MarinoBicycleClinic/marinobicycleclinic.com/actions/workflows/pages/pages-build-deployment)
+
 CREDITS:
 
 Bootstrap
