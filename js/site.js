@@ -207,6 +207,7 @@
 
     function showStep(step, focusHeading) {
       currentStep = step;
+      root.setAttribute('data-current-step', String(step));
       Object.keys(steps).forEach(function (k) {
         if (steps[k]) steps[k].hidden = String(step) !== k;
       });
@@ -216,7 +217,7 @@
       if (progressFill) progressFill.style.transform = 'scaleX(' + (pct / 100) + ')';
       if (progressBar) progressBar.setAttribute('aria-valuenow', String(valNow));
       if (stepLabel) {
-        stepLabel.textContent = step === 'result' ? 'Recommendation' : 'Step ' + step + ' of 3';
+        stepLabel.textContent = step === 'result' ? 'Diagnosis / Rx' : 'Step ' + step + ' of 3';
       }
       if (topReset) {
         topReset.hidden = step === 1 && !state.q1;
@@ -362,19 +363,30 @@
      ------------------------------------------------------------------------ */
   function initShowcaseGallery() {
     var extras = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-extra]'));
+    var mobileExtras = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-mobile-extra]'));
     var toggleBtn = document.querySelector('[data-gallery-toggle]');
 
-    if (extras.length && toggleBtn) {
+    if ((extras.length || mobileExtras.length) && toggleBtn) {
+      var desktopMQ = window.matchMedia('(min-width: 760px)');
       var expanded = false;
       function syncExtras() {
+        var isMobile = !desktopMQ.matches;
         for (var i = 0; i < extras.length; i += 1) {
           extras[i].hidden = !expanded;
         }
+        for (var j = 0; j < mobileExtras.length; j += 1) {
+          mobileExtras[j].hidden = !expanded && isMobile;
+        }
+        var hiddenCount = extras.length + (isMobile ? mobileExtras.length : 0);
+        toggleBtn.hidden = hiddenCount === 0;
         toggleBtn.setAttribute('aria-expanded', String(expanded));
-        toggleBtn.textContent = expanded ? 'Show fewer photos' : 'See ' + extras.length + ' more';
+        toggleBtn.textContent = expanded ? 'Show fewer photos' : 'See ' + hiddenCount + ' more';
       }
       toggleBtn.hidden = false;
       syncExtras();
+      if (typeof desktopMQ.addEventListener === 'function') {
+        desktopMQ.addEventListener('change', syncExtras);
+      }
       toggleBtn.addEventListener('click', function () {
         expanded = !expanded;
         syncExtras();
@@ -462,7 +474,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Reviews Grid Toggle (3 Mobile / 4 Desktop)
+     6. Reviews Notes Wall Toggle (2 Mobile + Pull Quote / 4 Tablet / 6 Desktop)
      ------------------------------------------------------------------------ */
   function initReviewExpansion() {
     var grid = document.querySelector('[data-reviews-grid]');
@@ -472,11 +484,12 @@
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.review-card'));
     if (!cards.length) return;
 
-    var desktopMQ = window.matchMedia('(min-width: 760px)');
+    var tabletMQ = window.matchMedia('(min-width: 760px)');
+    var desktopMQ = window.matchMedia('(min-width: 960px)');
     var expanded = false;
 
     function sync() {
-      var initialCount = desktopMQ.matches ? 4 : 3;
+      var initialCount = desktopMQ.matches ? 6 : (tabletMQ.matches ? 4 : 2);
       var hiddenCount = Math.max(0, cards.length - initialCount);
 
       for (var i = 0; i < cards.length; i += 1) {
@@ -491,6 +504,9 @@
     }
 
     sync();
+    if (typeof tabletMQ.addEventListener === 'function') {
+      tabletMQ.addEventListener('change', sync);
+    }
     if (typeof desktopMQ.addEventListener === 'function') {
       desktopMQ.addEventListener('change', sync);
     }
