@@ -5,7 +5,7 @@ Marino Bicycle Clinic is a dependency-free, static single-page website (`index.h
 ## Assets
 
 - **CSS:** Single stylesheet (`css/marino.css`) with deep-spruce, warm-paper, and mint design tokens across light and dark modes (`prefers-color-scheme` + `localStorage["marino-theme"]`).
-- **JavaScript:** Single deferred vanilla script (`js/site.js`) plus a tiny inline theme-init script in `<head>` to prevent flash of the wrong theme. Handles the full-height mobile menu, 3-question Ride-Ready Check, searchable repair price list (mobile accordions / desktop grid), 6-to-14 photo showcase toggle, swipeable native `<dialog>` lightbox, desktop-only review marquee, native Worker `fetch()` form submission (`/api/contact`) with inline feedback, live Central Time shop status, and subtle `IntersectionObserver` reveals.
+- **JavaScript:** Single deferred vanilla script (`js/site.js`) plus a tiny inline theme-init script in `<head>` to prevent flash of the wrong theme. Handles the full-height mobile menu, 3-question Ride-Ready Check, searchable repair price list (mobile accordions / desktop grid), 6-to-14 photo showcase toggle, swipeable native `<dialog>` lightbox, desktop-only review marquee, native Worker `fetch()` form submission (`/api/contact`) with inline feedback, silent live Google review metric hydration (`/api/reviews`), live Central Time shop status, mobile floating `Book now` button, and subtle `IntersectionObserver` reveals.
 - **Fonts:** Self-hosted Latin `.woff2` files in `fonts/` with `font-display: swap`:
   - `bricolage-grotesque-latin.woff2` (variable 600–800, display)
   - `source-sans-3-latin.woff2` (variable 400–700, body)
@@ -13,6 +13,7 @@ Marino Bicycle Clinic is a dependency-free, static single-page website (`index.h
 - **Images:** Responsive `<picture>` elements with AVIF and WebP `srcset` variants (`600w` + full width for `images/gallery/display/1–14`; `800w` + `1484w` for `images/hero/home-bench`), plus a resized WebP copy for the brand mark (`images/bicycle-128.webp`). Hero is preloaded with `fetchpriority="high"`; below-the-fold images lazy-load with explicit `width`/`height` attributes.
 - **Favicons:** Vector `favicon.svg` (deep spruce rounded badge with mint bicycle mark), `favicon-32x32.png`, multi-resolution `favicon.ico` (16×16, 32×32, 48×48 PNG-encoded), and `apple-touch-icon.png` (180×180).
 - **Contact form backend:** Native Cloudflare Worker (`marino-contact`, source in `workers/contact/`) mounted at `/api/contact` on `marinobicycleclinic.com` and `www.marinobicycleclinic.com`. Uses a `send_email` binding (Cloudflare Email Sending) with `cf-bounce` SPF/DKIM/MX records to deliver submissions to `tanbri53@gmail.com` with honeypot filtering, origin checks, input bounds, and structured logs/traces.
+- **Live Google review metrics backend:** Native Cloudflare Worker (`marino-reviews`, source in `workers/reviews/`) mounted at `/api/reviews` on `marinobicycleclinic.com` and `www.marinobicycleclinic.com`. Queries Google Places API (New) with field mask `rating,userRatingCount` (Enterprise SKU free cap), caches the result globally in Workers KV (`marino-reviews-cache`, binding `REVIEWS_CACHE`) for 24 hours, reads the API key from the `GOOGLE_PLACES_API_KEY` Worker Secret, and falls back gracefully to static `4.9` / `118` metrics until configured or during upstream outages.
 - **Third-party embeds:** The interactive Google Map is always loaded with `loading="lazy"` and adapts to dark mode via CSS filter inversion with hue rotation. Cloudflare Web Analytics beacon is preserved.
 
 ## Structured Data & SEO
@@ -22,5 +23,5 @@ Marino Bicycle Clinic is a dependency-free, static single-page website (`index.h
 
 ## Pre-Launch Owner Checks
 
-1. Confirm the Google rating (`4.9`) and review count (`118`) against the live Google Business Profile (the older JSON-LD had `5 / 30`).
+1. Add the `GOOGLE_PLACES_API_KEY` secret to the `marino-reviews` Worker in **Cloudflare Dashboard → Workers & Pages → `marino-reviews` → Settings → Variables and Secrets** so `/api/reviews` switches from static fallback to live Google Places metrics.
 2. Click the Cloudflare verification email sent to `tanbri53@gmail.com` so the Worker's `send_email` binding can deliver live form submissions.

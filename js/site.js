@@ -573,6 +573,61 @@
   }
 
   /* ------------------------------------------------------------------------
+     8. Live Google Review Metrics (Silent Hydration from /api/reviews)
+     ------------------------------------------------------------------------ */
+  function initLiveReviewMetrics() {
+    var ratingEls = document.querySelectorAll('[data-google-rating]');
+    var countEls = document.querySelectorAll('[data-google-count]');
+    if (!ratingEls.length && !countEls.length) return;
+    if (typeof window.fetch !== 'function') return;
+
+    fetch('/api/reviews', { headers: { Accept: 'application/json' } })
+      .then(function (response) {
+        if (!response.ok) return null;
+        return response.json().catch(function () { return null; });
+      })
+      .then(function (data) {
+        if (!data || data.ok === false) return;
+        var rating = Number(data.rating);
+        var count = Number(data.reviewCount);
+        if (!Number.isFinite(rating) || rating < 1 || rating > 5) return;
+        if (!Number.isInteger(count) || count <= 0) return;
+
+        var ratingText = rating.toFixed(1);
+        var countText = count.toLocaleString('en-US');
+
+        for (var i = 0; i < ratingEls.length; i += 1) {
+          ratingEls[i].textContent = ratingText;
+        }
+        for (var j = 0; j < countEls.length; j += 1) {
+          countEls[j].textContent = countText;
+        }
+
+        var badge = document.querySelector('[data-google-badge]');
+        if (badge) {
+          badge.setAttribute('aria-label', ratingText + ' out of 5 stars from ' + countText + ' Google reviews');
+        }
+
+        var ldScript = document.querySelector('script[type="application/ld+json"]');
+        if (ldScript && ldScript.textContent) {
+          try {
+            var ld = JSON.parse(ldScript.textContent);
+            if (ld && ld.aggregateRating && typeof ld.aggregateRating === 'object') {
+              ld.aggregateRating.ratingValue = Number(ratingText);
+              ld.aggregateRating.reviewCount = count;
+              ldScript.textContent = JSON.stringify(ld);
+            }
+          } catch (e) {
+            // Keep existing structured data unchanged.
+          }
+        }
+      })
+      .catch(function () {
+        // Silently retain static HTML metrics when /api/reviews is unavailable.
+      });
+  }
+
+  /* ------------------------------------------------------------------------
      9. Live Shop Status (America/Chicago)
      ------------------------------------------------------------------------ */
   function initShopStatus() {
@@ -642,7 +697,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Mobile Floating "Book now" Button (Hides on Form & Overlays)
+     10. Mobile Floating "Book now" Button (Hides on Form & Overlays)
      ------------------------------------------------------------------------ */
   function initMobileFab() {
     var fab = document.querySelector('[data-mobile-fab]');
@@ -680,7 +735,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Subtle Scroll Reveals (Respects Reduced Motion & No-JS)
+     11. Subtle Scroll Reveals (Respects Reduced Motion & No-JS)
      ------------------------------------------------------------------------ */
   function initScrollReveals() {
     if (reducedMotion.matches || typeof IntersectionObserver !== 'function') return;
@@ -720,6 +775,7 @@
     initShowcaseGallery();
     initReviewMarquee();
     initContactForm();
+    initLiveReviewMetrics();
     initShopStatus();
     initMobileFab();
     initScrollReveals();
