@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Marino Bicycle Clinic">
-  <rect width="64" height="64" rx="14" fill="#133126"/>
-  <g fill="none" stroke="#82D9A5" stroke-linecap="round" stroke-linejoin="round">
+  <rect width="64" height="64" rx="14" fill="#1E2226"/>
+  <g fill="none" stroke="#F5F2EC" stroke-linecap="round" stroke-linejoin="round">
     <!-- Large front wheel -->
     <circle cx="25.5" cy="36" r="16.5" stroke-width="3.6"/>
     <!-- Clean 6-spoke geometry legible even at 16px -->
@@ -17,6 +17,6 @@
     <path d="M40 18.5l-.5 5.2" stroke-width="2.8"/>
   </g>
   <!-- Hubs -->
-  <circle cx="25.5" cy="36" r="3" fill="#82D9A5"/>
-  <circle cx="49" cy="45.5" r="2.2" fill="#82D9A5"/>
+  <circle cx="25.5" cy="36" r="3" fill="#D64933"/>
+  <circle cx="49" cy="45.5" r="2.2" fill="#D64933"/>
 </svg>

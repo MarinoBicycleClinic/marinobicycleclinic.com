@@ -382,7 +382,7 @@
       });
     }
 
-    var links = Array.prototype.slice.call(document.querySelectorAll('.collage-link'));
+    var links = Array.prototype.slice.call(document.querySelectorAll('.gallery-link'));
     var dialog = document.getElementById('photo-lightbox');
     if (!links.length || !dialog || typeof dialog.showModal !== 'function') return;
 
@@ -463,39 +463,28 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Reviews Marquee (Desktop only, respects prefers-reduced-motion)
+     6. Reviews Grid Toggle (Static Editorial Grid)
      ------------------------------------------------------------------------ */
-  function initReviewMarquee() {
-    var marquee = document.querySelector('[data-review-marquee]');
-    if (!marquee) return;
-    var track = marquee.querySelector('.marquee-track');
-    var group = marquee.querySelector('.marquee-group');
-    if (!track || !group) return;
+  function initReviewExpansion() {
+    var extras = Array.prototype.slice.call(document.querySelectorAll('[data-review-extra]'));
+    var toggleBtn = document.querySelector('[data-reviews-toggle]');
+    if (!extras.length || !toggleBtn) return;
 
-    var desktopMQ = window.matchMedia('(min-width: 768px)');
-    var clone = null;
-
+    var expanded = false;
     function sync() {
-      var animate = desktopMQ.matches && !reducedMotion.matches;
-      if (!animate) {
-        marquee.classList.remove('is-animated');
-        if (clone && clone.parentNode) {
-          clone.parentNode.removeChild(clone);
-          clone = null;
-        }
-        return;
+      for (var i = 0; i < extras.length; i += 1) {
+        extras[i].hidden = !expanded;
       }
-      if (!clone) {
-        clone = group.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        track.appendChild(clone);
-      }
-      marquee.classList.add('is-animated');
+      toggleBtn.setAttribute('aria-expanded', String(expanded));
+      toggleBtn.textContent = expanded ? 'Show fewer reviews' : 'Read ' + extras.length + ' more reviews';
     }
 
+    toggleBtn.hidden = false;
     sync();
-    if (typeof reducedMotion.addEventListener === 'function') reducedMotion.addEventListener('change', sync);
-    if (typeof desktopMQ.addEventListener === 'function') desktopMQ.addEventListener('change', sync);
+    toggleBtn.addEventListener('click', function () {
+      expanded = !expanded;
+      sync();
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -566,7 +555,7 @@
         .finally(function () {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = 'Send to the shop';
+            submitBtn.textContent = 'Request drop-off time';
           }
         });
     });
@@ -703,14 +692,16 @@
     var fab = document.querySelector('[data-mobile-fab]');
     var formCard = document.getElementById('contact-form-card');
     var contact = document.getElementById('contact');
+    var footer = document.querySelector('.site-footer');
     if (!fab || (!formCard && !contact)) return;
 
     var formVisible = false;
     var contactVisible = false;
+    var footerVisible = false;
     var overlayOpen = false;
 
     function sync() {
-      fab.classList.toggle('is-hidden', formVisible || contactVisible || overlayOpen);
+      fab.classList.toggle('is-hidden', formVisible || contactVisible || footerVisible || overlayOpen);
     }
 
     if (typeof IntersectionObserver === 'function') {
@@ -719,13 +710,15 @@
           for (var i = 0; i < entries.length; i += 1) {
             if (entries[i].target === formCard) formVisible = entries[i].isIntersecting;
             if (entries[i].target === contact) contactVisible = entries[i].isIntersecting;
+            if (entries[i].target === footer) footerVisible = entries[i].isIntersecting;
           }
           sync();
         },
-        { threshold: 0.08 }
+        { threshold: 0 }
       );
       if (formCard) observer.observe(formCard);
       if (contact) observer.observe(contact);
+      if (footer) observer.observe(footer);
     }
 
     document.addEventListener('marino:overlay', function (event) {
@@ -773,7 +766,7 @@
     initRideCheck();
     initPriceList();
     initShowcaseGallery();
-    initReviewMarquee();
+    initReviewExpansion();
     initContactForm();
     initLiveReviewMetrics();
     initShopStatus();
