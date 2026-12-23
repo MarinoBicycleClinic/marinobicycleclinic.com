@@ -235,14 +235,17 @@
         <div class="container hero-strip-grid">
           <a class="strip-item" href="#pricing">
             <span class="strip-label">Flat tire</span>
+            <span class="strip-leader" aria-hidden="true"></span>
             <span class="strip-value">Tube install <span class="mono-num">$8</span></span>
           </a>
           <a class="strip-item" href="#pricing">
             <span class="strip-label">Seasonal service</span>
+            <span class="strip-leader" aria-hidden="true"></span>
             <span class="strip-value">Tune-ups from <span class="mono-num">$60</span></span>
           </a>
           <a class="strip-item" href="#visit">
             <span class="strip-label">Gretna home shop</span>
+            <span class="strip-leader" aria-hidden="true"></span>
             <span class="strip-value">Open 6 days a week</span>
           </a>
         </div>
@@ -250,219 +253,282 @@
     </section>
 
     <!-- ==================================================================
-         3. TUNE-UP PACKAGES & FULL PRICE LIST (Alternate Stone Band)
+         3. POSTED SHOP RATE CARD (Pegboard Band)
          ================================================================== -->
-    <section id="pricing" class="section band-alt" aria-labelledby="pricing-title">
+    <section id="pricing" class="section band-pegboard" aria-labelledby="pricing-title">
       <div class="container">
-        <div class="section-head-split">
-          <div>
-            <p class="eyebrow">Posted service rates</p>
-            <h2 id="pricing-title" class="display-lg">Tune-up packages with posted rates</h2>
-          </div>
-          <p class="section-lead">
-            Every tune-up ends with a test ride and safety check. Parts are always discussed and billed openly.
-          </p>
-        </div>
-
-        <div class="pkg-grid">
-          <!-- Basic -->
-          <article class="pkg-card">
-            <div class="pkg-head">
-              <div>
-                <h3>Basic Tune-up</h3>
-              </div>
-              <div class="pkg-price">$60</div>
+        <div class="rate-sheet">
+          <header class="rate-sheet-head">
+            <div class="rate-sheet-title-wrap">
+              <span class="rate-sheet-kicker">Marino Bicycle Clinic &middot; Gretna, Neb.</span>
+              <h2 id="pricing-title" class="display-lg rate-sheet-title">Tune-up packages with posted rates</h2>
             </div>
-            <ul class="pkg-list">
-              <li>Clean grease off gears &amp; chain</li>
-              <li>Adjust brakes &amp; derailleurs</li>
-              <li>Lube cables &amp; pivots</li>
-              <li>True the wheels</li>
-              <li>Tighten all bolts</li>
-              <li>Wipe down &amp; air up tires</li>
-              <li>Test ride &amp; safety check</li>
-            </ul>
-            <div class="pkg-foot">
-              <p class="pkg-note">Replacement parts extra</p>
-              <a class="btn btn-outline-light pkg-btn" href="sms:+14026775957?body=Hi%20Ross%2C%20I%27d%20like%20to%20ask%20about%20the%20Basic%20Tune-up%20(%2460).">Text me about Basic</a>
-            </div>
-          </article>
-
-          <!-- Deluxe (Featured) -->
-          <article class="pkg-card pkg-featured">
-            <div class="pkg-head">
-              <div>
-                <h3>Deluxe Tune-up</h3>
-                <p class="pkg-pop">Most popular</p>
-              </div>
-              <div class="pkg-price">$85</div>
-            </div>
-            <ul class="pkg-list">
-              <li>Everything in Basic</li>
-              <li>Off-bike drivetrain wash in a parts washer</li>
-              <li>Full frame, component &amp; wheel polish</li>
-            </ul>
-            <div class="pkg-foot">
-              <p class="pkg-note">Includes <strong>$20 small-parts estimate</strong>; unused amount comes off your bill</p>
-              <a class="btn btn-accent pkg-btn" href="sms:+14026775957?body=Hi%20Ross%2C%20I%27d%20like%20to%20ask%20about%20the%20Deluxe%20Tune-up%20(%2485).">Text me about Deluxe</a>
-            </div>
-          </article>
-
-          <!-- Complete Overhaul -->
-          <article class="pkg-card">
-            <div class="pkg-head">
-              <div>
-                <h3>Complete Overhaul</h3>
-              </div>
-              <div class="pkg-price">$190</div>
-            </div>
-            <ul class="pkg-list">
-              <li>Everything in Deluxe</li>
-              <li>Full teardown &amp; deep clean</li>
-              <li>Bearings repacked throughout</li>
-            </ul>
-            <div class="pkg-foot">
-              <p class="pkg-note"><strong>$20 small-parts estimate</strong>; bearings and larger parts extra</p>
-              <a class="btn btn-outline-light pkg-btn" href="sms:+14026775957?body=Hi%20Ross%2C%20I%27d%20like%20to%20ask%20about%20a%20Complete%20Overhaul%20(%24190).">Text me about Overhaul</a>
-            </div>
-          </article>
-        </div>
-
-        <!-- Expandable Searchable Price List -->
-        <details id="all-prices" class="price-disclosure" data-prices-disclosure>
-          <summary>See every repair price</summary>
-          <div class="price-panel" data-prices-app>
-            <div class="price-search-bar" hidden data-price-search-wrap>
-              <label class="sr-only" for="price-search">Search repairs</label>
-              <input type="search" id="price-search" data-price-search placeholder="Search repairs">
-              <span class="price-search-hint">Reference labor, parts extra</span>
-            </div>
-
-            <div class="price-groups">
-              <details class="price-group" open data-price-group>
-                <summary>Tires &amp; wheels</summary>
-                <ul class="rate-list">
-                  <li class="rate-row">
-                    <span class="rate-name">Tire/tube install</span>
-                    <span class="rate-val">$8</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Wheel true on stand</span>
-                    <span class="rate-val">$15/wheel</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Spoke install <span class="rate-note">$18&ndash;$25 with rear wheel removal</span></span>
-                    <span class="rate-val">$12</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Wheel bearings repacked <span class="rate-note">Front $10 &middot; Rear $25 &middot; Front disc $20 &middot; Rear disc $35</span></span>
-                    <span class="rate-val">$10&ndash;$35</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Custom wheel build</span>
-                    <span class="rate-val">$50/wheel</span>
-                  </li>
-                </ul>
-              </details>
-
-              <details class="price-group" open data-price-group>
-                <summary>Brakes &amp; cables</summary>
-                <ul class="rate-list">
-                  <li class="rate-row">
-                    <span class="rate-name">Adjust brakes</span>
-                    <span class="rate-val">$8</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Brake pads install</span>
-                    <span class="rate-val">$5</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Brake/shifter cable &amp; housing</span>
-                    <span class="rate-val">$12.50</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Brake lever install</span>
-                    <span class="rate-val">$6</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Hydraulic brake bleed</span>
-                    <span class="rate-val">$30 + parts</span>
-                  </li>
-                </ul>
-              </details>
-
-              <details class="price-group" open data-price-group>
-                <summary>Drivetrain</summary>
-                <ul class="rate-list">
-                  <li class="rate-row">
-                    <span class="rate-name">Adjust derailleur / install</span>
-                    <span class="rate-val">$20 / $35</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Chain install</span>
-                    <span class="rate-val">$10</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Cassette install</span>
-                    <span class="rate-val">$20</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Shifter install</span>
-                    <span class="rate-val">$18</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Straighten dropout/hanger</span>
-                    <span class="rate-val">$14</span>
-                  </li>
-                </ul>
-              </details>
-
-              <details class="price-group" open data-price-group>
-                <summary>Pedals &amp; cranks</summary>
-                <ul class="rate-list">
-                  <li class="rate-row">
-                    <span class="rate-name">Bottom bracket</span>
-                    <span class="rate-val">$20&ndash;$25</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Crank install</span>
-                    <span class="rate-val">$30&ndash;$50</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Straighten crank</span>
-                    <span class="rate-val">$15</span>
-                  </li>
-                </ul>
-              </details>
-
-              <details class="price-group price-group-wide" open data-price-group>
-                <summary>Assembly, steering &amp; suspension</summary>
-                <ul class="rate-list">
-                  <li class="rate-row">
-                    <span class="rate-name">Assemble bike</span>
-                    <span class="rate-val">$50&ndash;$70</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Headset install/overhaul</span>
-                    <span class="rate-val">$18</span>
-                  </li>
-                  <li class="rate-row">
-                    <span class="rate-name">Suspension fork overhaul</span>
-                    <span class="rate-val">$35&ndash;$70 + parts</span>
-                  </li>
-                </ul>
-              </details>
-            </div>
-
-            <p class="price-empty" data-price-empty hidden>
-              No listed repair matched that search. <a href="sms:+14026775957">Text me</a> &mdash; chances are I still handle it.
+            <p class="rate-sheet-lead">
+              Every tune-up ends with a test ride and safety check. Parts are always discussed and billed openly.
             </p>
+          </header>
 
-            <p class="price-footnote">
-              Don&rsquo;t see it? I handle plenty of repairs, alterations and e-bike/scooter jobs that aren&rsquo;t listed. <a href="sms:+14026775957">Text me</a>.
-            </p>
+          <div class="tuneup-ledger">
+            <!-- Basic -->
+            <article class="tuneup-item">
+              <div class="tuneup-row">
+                <h3 class="tuneup-name">Basic Tune-up</h3>
+                <span class="rate-leader" aria-hidden="true"></span>
+                <span class="tuneup-price">$60</span>
+              </div>
+              <ul class="tuneup-list">
+                <li>Clean grease off gears &amp; chain</li>
+                <li>Adjust brakes &amp; derailleurs</li>
+                <li>Lube cables &amp; pivots</li>
+                <li>True the wheels</li>
+                <li>Tighten all bolts</li>
+                <li>Wipe down &amp; air up tires</li>
+                <li>Test ride &amp; safety check</li>
+              </ul>
+              <div class="tuneup-foot">
+                <p class="tuneup-note">Replacement parts extra</p>
+                <a class="rate-sms-link" href="sms:+14026775957?body=Hi%20Ross%2C%20I%27d%20like%20to%20ask%20about%20the%20Basic%20Tune-up%20(%2460).">Text me about Basic <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+
+            <!-- Deluxe -->
+            <article class="tuneup-item">
+              <div class="tuneup-row">
+                <h3 class="tuneup-name">Deluxe Tune-up</h3>
+                <span class="rate-leader" aria-hidden="true"></span>
+                <span class="tuneup-price">$85</span>
+              </div>
+              <ul class="tuneup-list">
+                <li>Everything in Basic</li>
+                <li>Off-bike drivetrain wash in a parts washer</li>
+                <li>Full frame, component &amp; wheel polish</li>
+              </ul>
+              <div class="tuneup-foot">
+                <p class="tuneup-note">Includes <strong>$20 small-parts estimate</strong>; unused amount comes off your bill</p>
+                <a class="rate-sms-link" href="sms:+14026775957?body=Hi%20Ross%2C%20I%27d%20like%20to%20ask%20about%20the%20Deluxe%20Tune-up%20(%2485).">Text me about Deluxe <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
+
+            <!-- Complete Overhaul -->
+            <article class="tuneup-item">
+              <div class="tuneup-row">
+                <h3 class="tuneup-name">Complete Overhaul</h3>
+                <span class="rate-leader" aria-hidden="true"></span>
+                <span class="tuneup-price">$190</span>
+              </div>
+              <ul class="tuneup-list">
+                <li>Everything in Deluxe</li>
+                <li>Full teardown &amp; deep clean</li>
+                <li>Bearings repacked throughout</li>
+              </ul>
+              <div class="tuneup-foot">
+                <p class="tuneup-note"><strong>$20 small-parts estimate</strong>; bearings and larger parts extra</p>
+                <a class="rate-sms-link" href="sms:+14026775957?body=Hi%20Ross%2C%20I%27d%20like%20to%20ask%20about%20a%20Complete%20Overhaul%20(%24190).">Text me about Overhaul <span aria-hidden="true">&rarr;</span></a>
+              </div>
+            </article>
           </div>
-        </details>
+
+          <!-- Expandable Searchable Price List -->
+          <details id="all-prices" class="price-disclosure" data-prices-disclosure>
+            <summary>See every repair price</summary>
+            <div class="price-panel" data-prices-app>
+              <div class="price-search-bar" hidden data-price-search-wrap>
+                <label class="sr-only" for="price-search">Search repairs</label>
+                <input type="search" id="price-search" data-price-search placeholder="Search repairs">
+                <span class="price-search-hint">Reference labor, parts extra</span>
+              </div>
+
+              <div class="price-groups">
+                <details class="price-group" open data-price-group>
+                  <summary>Tires &amp; wheels</summary>
+                  <ul class="rate-list">
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Tire/tube install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$8</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Wheel true on stand</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$15/wheel</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Spoke install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$12</span>
+                      </div>
+                      <span class="rate-note">$18&ndash;$25 with rear wheel removal</span>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Wheel bearings repacked</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$10&ndash;$35</span>
+                      </div>
+                      <span class="rate-note">Front $10 &middot; Rear $25 &middot; Front disc $20 &middot; Rear disc $35</span>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Custom wheel build</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$50/wheel</span>
+                      </div>
+                    </li>
+                  </ul>
+                </details>
+
+                <details class="price-group" open data-price-group>
+                  <summary>Brakes &amp; cables</summary>
+                  <ul class="rate-list">
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Adjust brakes</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$8</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Brake pads install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$5</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Brake/shifter cable &amp; housing</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$12.50</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Brake lever install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$6</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Hydraulic brake bleed</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$30 + parts</span>
+                      </div>
+                    </li>
+                  </ul>
+                </details>
+
+                <details class="price-group" open data-price-group>
+                  <summary>Drivetrain</summary>
+                  <ul class="rate-list">
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Adjust derailleur / install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$20 / $35</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Chain install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$10</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Cassette install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$20</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Shifter install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$18</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Straighten dropout/hanger</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$14</span>
+                      </div>
+                    </li>
+                  </ul>
+                </details>
+
+                <details class="price-group" open data-price-group>
+                  <summary>Pedals &amp; cranks</summary>
+                  <ul class="rate-list">
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Bottom bracket</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$20&ndash;$25</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Crank install</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$30&ndash;$50</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Straighten crank</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$15</span>
+                      </div>
+                    </li>
+                  </ul>
+                </details>
+
+                <details class="price-group price-group-wide" open data-price-group>
+                  <summary>Assembly, steering &amp; suspension</summary>
+                  <ul class="rate-list">
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Assemble bike</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$50&ndash;$70</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Headset install/overhaul</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$18</span>
+                      </div>
+                    </li>
+                    <li class="rate-row">
+                      <div class="rate-line">
+                        <span class="rate-name">Suspension fork overhaul</span>
+                        <span class="rate-leader" aria-hidden="true"></span>
+                        <span class="rate-val">$35&ndash;$70 + parts</span>
+                      </div>
+                    </li>
+                  </ul>
+                </details>
+              </div>
+
+              <p class="price-empty" data-price-empty hidden>
+                No listed repair matched that search. <a href="sms:+14026775957">Text me</a> &mdash; chances are I still handle it.
+              </p>
+
+              <p class="price-footnote">
+                Don&rsquo;t see it? I handle plenty of repairs, alterations and e-bike/scooter jobs that aren&rsquo;t listed. <a href="sms:+14026775957">Text me</a>.
+              </p>
+            </div>
+          </details>
+        </div>
       </div>
     </section>
 

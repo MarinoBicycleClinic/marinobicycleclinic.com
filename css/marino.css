@@ -1107,9 +1107,10 @@ html:not(.js) .nav-mobile-footer {
   border-radius: 0;
   background: none;
   color: var(--ink-secondary);
-  font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
+  letter-spacing: 0.03em;
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
 }
@@ -1201,12 +1202,12 @@ html:not(.js) .nav-mobile-footer {
   opacity: 0.5;
 }
 
-/* Solid 3-column bottom hero strip */
+/* Solid 3-column bottom hero strip styled like posted shop rate tags */
 .hero-strip {
   position: relative;
   z-index: 2;
-  background: rgba(18, 17, 15, 0.94);
-  border-top: 1px solid var(--border-on-deep);
+  background: rgba(16, 17, 15, 0.96);
+  border-top: 2px solid var(--accent);
 }
 
 .hero-strip-grid {
@@ -1224,7 +1225,7 @@ html:not(.js) .nav-mobile-footer {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   min-height: 48px;
   padding: 12px 0;
   color: var(--ink-on-deep);
@@ -1234,6 +1235,12 @@ html:not(.js) .nav-mobile-footer {
 
 .strip-item:last-child {
   border-bottom: 0;
+}
+
+.strip-leader {
+  flex: 1;
+  border-bottom: 1.5px dotted rgba(240, 236, 227, 0.25);
+  transform: translateY(-3px);
 }
 
 @media (min-width: 760px) {
@@ -1253,21 +1260,34 @@ html:not(.js) .nav-mobile-footer {
     padding-right: 0;
     border-right: 0;
   }
+  .strip-leader {
+    display: none;
+  }
 }
 
 .strip-label {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-on-deep-muted);
+  white-space: nowrap;
 }
 
 .strip-value {
-  font-weight: 500;
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  letter-spacing: 0.01em;
   color: var(--ink-on-deep);
+  white-space: nowrap;
   transition: color var(--dur-fast) var(--ease);
+}
+
+.strip-value .mono-num {
+  font-size: 1.05rem;
+  color: var(--accent-on-deep);
 }
 
 .strip-item:hover .strip-value {
@@ -1275,178 +1295,208 @@ html:not(.js) .nav-mobile-footer {
 }
 
 /* --------------------------------------------------------------------------
-   3. Tune-up Packages & Price List
+   3. Posted Shop Rate Card (Laminated Sheet Pinned to Pegboard)
    -------------------------------------------------------------------------- */
-.pkg-grid {
+.rate-leader {
+  flex: 1 1 24px;
+  min-width: 16px;
+  border-bottom: 2px dotted var(--border-strong);
+  transform: translateY(-4px);
+}
+
+.rate-sheet {
+  position: relative;
+  max-width: 940px;
+  margin-inline: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border: 2px solid var(--border-strong);
+  border-top: 6px solid var(--accent);
+  border-radius: 3px;
+  box-shadow: var(--shadow-lg);
+}
+
+/* Decorative top-corner brass mounting pins */
+.rate-sheet::before,
+.rate-sheet::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #E7D2A2 0%, #9E8149 65%, #5C4924 100%);
+  border: 1px solid rgba(28, 26, 23, 0.35);
+  pointer-events: none;
+}
+
+.rate-sheet::before {
+  left: 14px;
+}
+
+.rate-sheet::after {
+  right: 14px;
+}
+
+.rate-sheet-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  align-items: stretch;
+  gap: 12px 32px;
+  align-items: end;
+  padding: clamp(28px, 4vw, 40px) clamp(20px, 4vw, 40px) clamp(20px, 3vw, 28px);
+  border-bottom: 3px double var(--border-strong);
 }
 
 @media (min-width: 760px) {
-  .pkg-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+  .rate-sheet-head {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
   }
 }
 
-.pkg-card {
-  display: flex;
-  flex-direction: column;
-  padding: 24px;
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
-}
-
-.pkg-featured {
-  background: var(--deep);
-  border-color: var(--deep);
-  color: var(--ink-on-deep);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .pkg-featured {
-    background: var(--surface-raised);
-    border-color: var(--border-strong);
-    box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.08);
-  }
-}
-
-:root[data-theme="dark"] .pkg-featured {
-  background: var(--surface-raised);
-  border-color: var(--border-strong);
-  box-shadow: inset 0 1px 0 rgba(239, 233, 222, 0.08);
-}
-
-.pkg-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 16px;
-  margin-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-}
-
-@media (min-width: 760px) {
-  .pkg-head {
-    min-height: 72px;
-  }
-}
-
-.pkg-featured .pkg-head {
-  border-bottom-color: var(--border-on-deep);
-}
-
-.pkg-card h3 {
-  font-size: 1.25rem;
+.rate-sheet-kicker {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.2;
-  color: var(--ink);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
 }
 
-.pkg-featured h3 {
-  color: var(--ink-on-deep);
+.rate-sheet-title {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.01em;
 }
 
-.pkg-pop {
-  margin: 4px 0 0;
-  font-size: 0.875rem;
-  font-weight: 500;
-  line-height: 1.3;
-  color: var(--accent-on-deep);
+.rate-sheet-lead {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--ink-secondary);
+  line-height: 1.5;
 }
 
-.pkg-price {
+.tuneup-ledger {
+  padding-inline: clamp(20px, 4vw, 40px);
+}
+
+.tuneup-item {
+  padding-block: clamp(22px, 3vw, 28px);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.tuneup-item:last-child {
+  border-bottom: 0;
+}
+
+.tuneup-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.tuneup-name {
   font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-size: 1.75rem;
-  font-weight: 500;
+  font-size: clamp(1.5rem, 2.8vw, 1.95rem);
+  font-weight: 700;
   line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
   color: var(--ink);
   white-space: nowrap;
 }
 
-.pkg-featured .pkg-price {
-  color: var(--ink-on-deep);
+.tuneup-price {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--accent-text);
+  white-space: nowrap;
 }
 
-.pkg-list {
+.tuneup-list {
   list-style: none;
-  margin: 0 0 24px;
+  margin: 0 0 14px;
   padding: 0;
   display: grid;
-  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px 28px;
   font-size: 0.9375rem;
   line-height: 1.45;
   color: var(--ink-secondary);
 }
 
-.pkg-featured .pkg-list {
-  color: var(--ink-on-deep-secondary);
+@media (min-width: 640px) {
+  .tuneup-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.pkg-list li {
+.tuneup-list li {
   display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  gap: 8px;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 6px;
   align-items: start;
 }
 
-.pkg-list li::before {
-  content: "\2713";
-  font-weight: 500;
-  color: var(--ink-muted);
-  line-height: 1.35;
+.tuneup-list li::before {
+  content: "\2022";
+  font-weight: 700;
+  color: var(--mat-green);
 }
 
-.pkg-featured .pkg-list li::before {
-  color: var(--ink-on-deep-muted);
+.tuneup-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-top: 8px;
 }
 
-.pkg-foot {
-  margin-top: auto;
-  padding-top: 16px;
-  border-top: 1px solid var(--border);
-  display: grid;
-  gap: 16px;
-}
-
-.pkg-featured .pkg-foot {
-  border-top-color: var(--border-on-deep);
-}
-
-.pkg-note {
+.tuneup-note {
   margin: 0;
   font-size: 0.875rem;
   color: var(--ink-muted);
   line-height: 1.45;
 }
 
-.pkg-featured .pkg-note {
-  color: var(--ink-on-deep-secondary);
+.tuneup-note strong {
+  color: var(--ink);
 }
 
-.pkg-featured .pkg-note strong {
-  color: var(--ink-on-deep);
+.rate-sms-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
 }
 
-.pkg-btn {
-  width: 100%;
+@media (min-width: 760px) {
+  .rate-sms-link {
+    min-height: 32px;
+  }
 }
 
-/* Expandable Repair Price List */
+.rate-sms-link:hover {
+  color: var(--ink);
+}
+
+/* Folded Repair Price List inside the Rate Sheet */
 .price-disclosure {
-  margin-top: 32px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  border-top: 3px double var(--border-strong);
+  background: var(--paper);
 }
 
 .price-disclosure > summary {
@@ -1456,17 +1506,19 @@ html:not(.js) .nav-mobile-footer {
   justify-content: space-between;
   gap: 16px;
   min-height: 60px;
-  padding: 16px 24px;
+  padding: 14px clamp(20px, 4vw, 40px);
   font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 500;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
   color: var(--ink);
   cursor: pointer;
   transition: background-color var(--dur-fast) var(--ease);
 }
 
 .price-disclosure > summary:hover {
-  background: var(--paper);
+  background: var(--surface-alt);
 }
 
 .price-disclosure > summary::-webkit-details-marker {
@@ -1475,15 +1527,16 @@ html:not(.js) .nav-mobile-footer {
 
 .price-disclosure > summary::after {
   content: "+";
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-size: 1.25rem;
-  font-weight: 400;
-  color: var(--ink-muted);
+  font-weight: 500;
+  color: var(--accent-text);
   transition: transform var(--dur-med) var(--ease);
 }
 
 .price-disclosure[open] > summary {
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px dashed var(--border-strong);
+  background: var(--surface-alt);
 }
 
 .price-disclosure[open] > summary::after {
@@ -1491,15 +1544,16 @@ html:not(.js) .nav-mobile-footer {
 }
 
 .price-panel {
-  padding: clamp(16px, 3vw, 24px);
+  padding: clamp(20px, 3.5vw, 32px) clamp(20px, 4vw, 40px) clamp(24px, 4vw, 36px);
+  background: var(--surface);
 }
 
 .price-search-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  margin-bottom: 20px;
+  gap: 10px 16px;
+  margin-bottom: 24px;
 }
 
 .price-search-bar[hidden] {
@@ -1509,13 +1563,14 @@ html:not(.js) .nav-mobile-footer {
 .price-search-bar input {
   flex: 1 1 260px;
   min-height: 44px;
-  padding: 12px 16px;
-  border-radius: var(--radius-ctrl);
+  padding: 10px 12px;
+  border-radius: 2px;
   border: 1px solid var(--border-strong);
+  border-bottom: 2px solid var(--ink);
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
 }
 
 .price-search-bar input::placeholder {
@@ -1523,23 +1578,24 @@ html:not(.js) .nav-mobile-footer {
 }
 
 .price-search-hint {
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--ink-muted);
 }
 
 .price-groups {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 20px 36px;
 }
 
 @media (min-width: 760px) {
   .price-groups {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 28px 40px;
   }
   .price-group-wide {
     grid-column: 1 / -1;
@@ -1547,15 +1603,18 @@ html:not(.js) .nav-mobile-footer {
   .price-group-wide .rate-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 28px;
+    gap: 0 32px;
   }
 }
 
 .price-group {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-ctrl);
-  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 760px) {
+  .price-group {
+    border-bottom: 0;
+  }
 }
 
 .price-group[hidden],
@@ -1568,13 +1627,15 @@ html:not(.js) .nav-mobile-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 48px;
-  padding: 12px 16px;
+  min-height: 44px;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--mat-green);
   font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--mat-green);
   cursor: pointer;
 }
 
@@ -1584,15 +1645,11 @@ html:not(.js) .nav-mobile-footer {
 
 .price-group summary::after {
   content: "+";
-  font-family: var(--font-body);
-  font-size: 1.125rem;
-  font-weight: 400;
-  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--mat-green);
   transition: transform var(--dur-fast) var(--ease);
-}
-
-.price-group[open] summary {
-  border-bottom: 1px solid var(--border);
 }
 
 .price-group[open] summary::after {
@@ -1603,6 +1660,7 @@ html:not(.js) .nav-mobile-footer {
   .price-group summary {
     cursor: default;
     pointer-events: none;
+    min-height: 36px;
   }
   .price-group summary::after {
     display: none;
@@ -1612,21 +1670,18 @@ html:not(.js) .nav-mobile-footer {
 .rate-list {
   list-style: none;
   margin: 0;
-  padding: 4px 16px 8px;
+  padding: 6px 0 12px;
 }
 
 .rate-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
   font-size: 0.9375rem;
 }
 
-.rate-row:last-child {
-  border-bottom: 0;
+.rate-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
 }
 
 .rate-name {
@@ -1637,17 +1692,17 @@ html:not(.js) .nav-mobile-footer {
 
 .rate-note {
   display: block;
-  margin-top: 4px;
-  font-size: 0.875rem;
+  margin-top: 3px;
+  font-size: 0.8125rem;
   font-weight: 400;
   color: var(--ink-muted);
 }
 
 .rate-val {
   flex: none;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--ink);
   white-space: nowrap;
@@ -1657,8 +1712,8 @@ html:not(.js) .nav-mobile-footer {
   margin: 16px 0 0;
   padding: 20px;
   text-align: center;
-  border-radius: var(--radius-ctrl);
-  border: 1px dashed var(--border-strong);
+  border-radius: 2px;
+  border: 1.5px dashed var(--border-strong);
   color: var(--ink-secondary);
 }
 
@@ -1668,6 +1723,8 @@ html:not(.js) .nav-mobile-footer {
 
 .price-footnote {
   margin: 20px 0 0;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-strong);
   font-size: 0.9375rem;
   color: var(--ink-secondary);
 }
