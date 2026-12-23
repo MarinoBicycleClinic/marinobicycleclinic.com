@@ -364,7 +364,6 @@ a:hover {
 
 .band-deep :focus-visible,
 .site-footer :focus-visible,
-.pkg-featured :focus-visible,
 .lightbox :focus-visible {
   outline-color: var(--accent-on-deep);
 }
@@ -481,14 +480,6 @@ a:hover {
   font-variant-numeric: tabular-nums;
 }
 
-.section-head-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px 48px;
-  align-items: end;
-  margin-bottom: clamp(32px, 4.5vw, 48px);
-}
-
 .section-lead {
   max-width: 46ch;
   color: var(--ink-secondary);
@@ -497,12 +488,6 @@ a:hover {
 
 .band-deep .section-lead {
   color: var(--ink-on-deep-secondary);
-}
-
-@media (min-width: 760px) {
-  .section-head-split {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  }
 }
 
 /* --------------------------------------------------------------------------
@@ -1850,6 +1835,10 @@ html:not(.js) .nav-mobile-footer {
   color: var(--ink);
 }
 
+.intake-sheet[data-current-step="result"] .wizard-top [data-wizard-reset] {
+  display: none;
+}
+
 .wizard-progress.intake-progress {
   width: 100%;
   margin: 0;
@@ -2223,18 +2212,9 @@ html:not(.js) .wizard-stage {
 .review-pullquote {
   position: relative;
   margin: 0 0 clamp(32px, 5vw, 48px);
-  padding: clamp(20px, 3vw, 28px) clamp(20px, 4vw, 36px);
+  padding: clamp(24px, 3.5vw, 32px) clamp(20px, 4vw, 36px);
   border-left: 4px solid var(--accent);
   background: rgba(255, 255, 255, 0.03);
-}
-
-.pullquote-mark {
-  display: block;
-  font-family: Georgia, serif;
-  font-size: 3.5rem;
-  line-height: 0.65;
-  color: var(--accent-on-deep);
-  margin-bottom: 8px;
 }
 
 .review-pullquote blockquote {
@@ -2446,12 +2426,12 @@ html:not(.js) .wizard-stage {
   align-items: start;
 }
 
-@media (min-width: 560px) {
+@media (min-width: 560px) and (max-width: 959px) {
   .gallery-grid.photo-wall {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
-  .gallery-grid.photo-wall .wall-item-1 {
+  .wall-item-1 {
     grid-column: 1 / -1;
   }
 }
@@ -2932,7 +2912,7 @@ html:not(.js) .wizard-stage {
 
 .tag-hanger {
   position: absolute;
-  top: -31px;
+  top: -20px;
   left: 20px;
   width: 88px;
   height: 64px;
@@ -2947,7 +2927,7 @@ html:not(.js) .wizard-stage {
 }
 
 .repair-tag-body {
-  padding: 44px clamp(20px, 3.5vw, 32px) clamp(24px, 3.5vw, 32px);
+  padding: 50px clamp(20px, 3.5vw, 32px) clamp(24px, 3.5vw, 32px);
   min-width: 0;
 }
 
@@ -3150,9 +3130,9 @@ html:not(.js) .wizard-stage {
 .repair-tag-stub::after {
   content: "";
   position: absolute;
-  top: -10px;
-  width: 18px;
-  height: 18px;
+  top: -9px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--paper);
   border: 1.5px solid var(--manila-border);
@@ -3160,11 +3140,13 @@ html:not(.js) .wizard-stage {
 }
 
 .repair-tag-stub::before {
-  left: -10px;
+  left: -9px;
+  clip-path: inset(0 0 0 50%);
 }
 
 .repair-tag-stub::after {
-  right: -10px;
+  right: -9px;
+  clip-path: inset(0 50% 0 0);
 }
 
 .stub-top {
@@ -3235,17 +3217,20 @@ html:not(.js) .wizard-stage {
   /* Move notches to top & bottom of vertical perforation */
   .repair-tag-stub::before,
   .repair-tag-stub::after {
-    left: -10px;
+    left: -9px;
     right: auto;
   }
 
   .repair-tag-stub::before {
-    top: -10px;
+    top: -9px;
+    bottom: auto;
+    clip-path: inset(50% 0 0 0);
   }
 
   .repair-tag-stub::after {
     top: auto;
-    bottom: -10px;
+    bottom: -9px;
+    clip-path: inset(0 0 50% 0);
   }
 
   .stub-top {
